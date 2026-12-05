@@ -58,12 +58,15 @@ def test_recipe_b_cosine_matches_epochs():
 
 
 def test_expand_stages():
+    import copy
     import yaml
     plan = yaml.safe_load((ROOT / "configs/train/experiments.yaml").read_text())
     s1 = expand_stage(plan, "stage1")
     assert len(s1) == 9 and s1[0][0] == "s1_resnet50_A"
+    empty = copy.deepcopy(plan)
+    empty["stages"]["stage2"].update(model=None, recipe=None)
     with pytest.raises(SystemExit):
-        expand_stage(plan, "stage2")
+        expand_stage(empty, "stage2")
     plan["stages"]["stage2"].update(model="xception", recipe="B")
     s2 = expand_stage(plan, "stage2")
     assert {r[0] for r in s2} >= {"s2_xception_B_E1_no_aug", "s2_xception_B_E2_frozen"}
@@ -132,3 +135,31 @@ def test_model_learns_synthetic_signal(tmp_path):
     index = make_crops(tmp_path / "data", per_split=(64, 16, 16))
     summary = train(tiny_cfg(index, tmp_path / "runs", **{"train.epochs": 6, "loss.label_smoothing": 0.0}))
     assert summary["val_auc"] > 0.9
+
+
+def test_cv_folds_exclude_test_and_prevent_donor_leakage():
+    from looktwice.cv import build_fold_index, make_actor_folds
+    rows = []
+    for a in range(1, 29):
+        sp = "test" if a <= 4 else ("val" if a <= 8 else "train")
+        rows.append({"path": f"r_{a}.jpg", "label": 0, "split": sp, "target": f"{a:02d}", "donor": None})
+    for a in range(5, 29):
+        for b in range(5, 29):
+            if a != b:
+                sp = "val" if (a <= 8 and b <= 8) else ("train" if (a > 8 and b > 8) else None)
+                if sp:
+                    rows.append({"path": f"f_{a}_{b}.jpg", "label": 1, "split": sp, "target": f"{a:02d}", "donor": f"{b:02d}"})
+    df = pd.DataFrame(rows)
+    folds = make_actor_folds(df, n_folds=6, seed=105)
+    assert len(folds) == 6 and all(len(f) == 4 for f in folds)
+    flat = [a for f in folds for a in f]
+    assert len(set(flat)) == 24 and not (set(flat) & {"01", "02", "03", "04"})
+    for f in folds:
+        fdf = build_fold_index(df, f)
+        va = set(f)
+        tr_rows = fdf[fdf.split == "train"]
+        va_rows = fdf[fdf.split == "val"]
+        assert set(va_rows.target) <= va and not (set(tr_rows.target) & va)
+        va_fakes = va_rows[va_rows.label == 1]
+        tr_fakes = tr_rows[tr_rows.label == 1]
+        assert set(va_fakes.donor) <= va and not (set(tr_fakes.donor) & va)

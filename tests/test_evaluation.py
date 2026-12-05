@@ -9,7 +9,8 @@ import torch
 from looktwice import evaluate, export_onnx
 from looktwice.gradcam import gradcam
 from looktwice.models import build_model
-from looktwice.thresholds import badge, best_f1_threshold, choose_thresholds, select_band
+from looktwice.thresholds import (apply_platt, badge, best_f1_threshold, choose_thresholds,
+                                  fit_platt, probs_to_logits, select_band)
 from looktwice.train import train
 from test_training import make_crops, tiny_cfg
 
@@ -40,6 +41,19 @@ def test_badge():
 def test_choose_thresholds_single_class_is_safe():
     r = choose_thresholds([1, 1, 1], [0.2, 0.6, 0.9])
     assert r["t"] == 0.5
+
+
+def test_platt_calibration_and_reachable_band():
+    rng = np.random.default_rng(7)
+    y = np.r_[np.zeros(400), np.ones(400)].astype(int)
+    logits = np.r_[rng.normal(-1.0, 1.0, 400), rng.normal(2.5, 1.0, 400)] + 1.2
+    cal = fit_platt(y, logits)
+    assert cal["nll_after"] <= cal["nll_before"]
+    p_cal = apply_platt(logits, cal["a"], cal["b"])
+    assert p_cal.min() > 0.0 and p_cal.max() < 1.0
+    thr = choose_thresholds(y, apply_platt(logits), target_acc=0.95, logits=logits, calibrate=True)
+    assert 0.0 < thr["lo"] <= thr["t"] <= thr["hi"] < 1.0
+    assert thr["reached"] and (p_cal >= thr["hi"]).any() and (p_cal < thr["lo"]).any()
 
 
 @pytest.mark.parametrize("name,frozen", [("resnet18", False), ("resnet18", True),

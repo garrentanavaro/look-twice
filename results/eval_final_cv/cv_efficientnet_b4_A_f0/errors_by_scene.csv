@@ -1,0 +1,17 @@
+scene,error_rate_real,error_rate_fake,n_real,n_fake
+outside_talking_still_laughing,0.013888888888888888,0.1,72.0,40.0
+outside_talking_pan_laughing,0.013888888888888888,0.07692307692307693,72.0,52.0
+talking_against_wall,0.013888888888888888,0.0,72.0,20.0
+exit_phone_room,0.0,0.03571428571428571,72.0,56.0
+kitchen_still,0.0,0.53125,54.0,32.0
+kitchen_pan,0.0,0.6,72.0,60.0
+meeting_serious,0.0,1.0,18.0,20.0
+hugging_happy,0.0,0.2,36.0,40.0
+podium_speech_happy,0.0,0.25,72.0,48.0
+secret_conversation,0.0,0.7222222222222222,54.0,36.0
+talking_angry_couch,0.0,0.45,72.0,20.0
+walk_down_hall_angry,0.0,0.15625,71.0,64.0
+walking_and_outside_surprised,0.0,0.5,18.0,12.0
+walking_down_indoor_hall_disgust,0.0,,18.0,
+walking_down_street_outside_angry,0.0,0.08333333333333333,72.0,36.0
+walking_outside_cafe_disgusted,0.0,0.3333333333333333,54.0,12.0

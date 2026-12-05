@@ -15,7 +15,7 @@ from looktwice.gradcam import denormalize, gradcam, overlay
 from looktwice.metrics import binary_metrics, video_level
 from looktwice.models import count_params, load_checkpoint
 from looktwice.plotting import image_grid, plot_confusion, plot_history, plot_robustness, plot_roc
-from looktwice.thresholds import badge, choose_thresholds
+from looktwice.thresholds import badge, choose_thresholds, probs_to_logits
 
 DEGRADATIONS = [("jpeg", 90), ("jpeg", 70), ("jpeg", 50), ("jpeg", 30), ("jpeg", 15),
                 ("blur", 3), ("blur", 7), ("blur", 11),
@@ -24,13 +24,15 @@ META_COLS = ["path", "video_id", "label", "target", "donor", "scene", "frame", "
 
 
 @torch.no_grad()
-def predict_probs(model, ds: FaceCropDataset, device, batch_size=64, num_workers=4) -> np.ndarray:
+def predict_probs(model, ds: FaceCropDataset, device, batch_size=64, num_workers=4,
+                  calib_a: float = 1.0, calib_b: float = 0.0) -> np.ndarray:
     dl = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=num_workers,
                     pin_memory=device.type == "cuda")
     probs = np.empty(len(ds), dtype=np.float32)
     for x, _, idx in dl:
         with torch.autocast(device_type=device.type, enabled=device.type == "cuda"):
-            p = torch.sigmoid(model(x.to(device)).squeeze(1).float())
+            z = model(x.to(device)).squeeze(1).float()
+            p = torch.sigmoid(calib_a * z + calib_b)
         probs[idx.numpy()] = p.cpu().numpy()
     return probs
 
@@ -99,15 +101,17 @@ def evaluate_run(run_dir: Path, index: str, split: str, out_root: Path, device, 
     model, meta = load_checkpoint(run_dir / "best.pt", device)
     size, mean, std = meta["input_size"], meta["mean"], meta["std"]
 
-    val = pd.read_csv(run_dir / "val_preds.csv")
-    thr = choose_thresholds(val.label, val.prob, args.target_acc)
+    val_path = args.val_preds or (run_dir / "val_preds.csv")
+    val = pd.read_csv(val_path)
+    val_logits = val["logit"].to_numpy() if "logit" in val.columns else probs_to_logits(val.prob)
+    thr = choose_thresholds(val.label, val.prob, args.target_acc, logits=val_logits, calibrate=args.calibrate)
     (out / "thresholds.json").write_text(json.dumps(thr, indent=2))
-    t = thr["t"]
+    t, ca, cb = thr["t"], thr.get("calib_a", 1.0), thr.get("calib_b", 0.0)
 
     tf = build_transforms(False, size, mean, std)
     ds = FaceCropDataset.from_index(index, split, tf)
     preds = ds.df[[c for c in META_COLS if c in ds.df.columns]].copy()
-    preds["prob"] = predict_probs(model, ds, device, args.batch_size, args.num_workers)
+    preds["prob"] = predict_probs(model, ds, device, args.batch_size, args.num_workers, ca, cb)
     preds["badge"] = badge(preds.prob, thr["lo"], thr["hi"])
     preds.to_csv(out / f"{split}_preds.csv", index=False)
 
@@ -134,7 +138,7 @@ def evaluate_run(run_dir: Path, index: str, split: str, out_root: Path, device, 
         rows = []
         for kind, level in DEGRADATIONS:
             ds_d = FaceCropDataset.from_index(index, split, tf, degradation=build_eval_degradation(kind, level))
-            p = predict_probs(model, ds_d, device, args.batch_size, args.num_workers)
+            p = predict_probs(model, ds_d, device, args.batch_size, args.num_workers, ca, cb)
             m = binary_metrics(preds.label, p, t)
             v = video_level(preds[["video_id", "label"]].assign(prob=p))
             rows.append({"kind": kind, "level": level, "auc": m["auc"], "f1": m["f1"], "recall": m["recall"],
@@ -171,6 +175,8 @@ def main(argv=None):
     p.add_argument("--errors", action="store_true")
     p.add_argument("--gradcam", type=int, default=0, metavar="N", help="N examples per TP/TN/FP/FN")
     p.add_argument("--target-acc", type=float, default=0.95, help="accuracy required outside the Uncertain band")
+    p.add_argument("--calibrate", action="store_true", help="fit Platt scaling on validation predictions")
+    p.add_argument("--val-preds", type=Path, default=None, help="override val_preds.csv (e.g. OOF predictions)")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--device", default="auto")

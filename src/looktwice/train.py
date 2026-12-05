@@ -107,16 +107,17 @@ def train_one_epoch(model, loader, criterion, opt, scaler, device, amp: bool, gr
 @torch.no_grad()
 def predict(model, loader, criterion, device, amp: bool):
     model.eval()
-    tot_loss, n, probs, idxs = 0.0, 0, [], []
+    tot_loss, n, logits_all, idxs = 0.0, 0, [], []
     for x, y, i in loader:
         x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
         with torch.autocast(device_type=device.type, enabled=amp):
             logits = model(x).squeeze(1).float()
         tot_loss += criterion(logits, y).item() * len(y)
         n += len(y)
-        probs.append(torch.sigmoid(logits).cpu())
+        logits_all.append(logits.cpu())
         idxs.append(i)
-    return tot_loss / max(n, 1), torch.cat(probs).numpy(), torch.cat(idxs).numpy()
+    cat_logits = torch.cat(logits_all)
+    return tot_loss / max(n, 1), torch.sigmoid(cat_logits).numpy(), cat_logits.numpy(), torch.cat(idxs).numpy()
 
 
 def train(cfg: dict) -> dict:
@@ -176,8 +177,8 @@ def train(cfg: dict) -> dict:
         lr_now = opt.param_groups[0]["lr"]
         row = {"epoch": epoch, "lr": lr_now,
                **train_one_epoch(model, train_dl, criterion, opt, scaler, device, amp, tcfg.get("grad_clip"))}
-        val_loss, probs, idxs = predict(model, val_dl, criterion, device, amp)
-        preds = val_ds.df.iloc[idxs][["path", "video_id", "label"]].assign(prob=probs)
+        val_loss, probs, logits, idxs = predict(model, val_dl, criterion, device, amp)
+        preds = val_ds.df.iloc[idxs][["path", "video_id", "label"]].assign(prob=probs, logit=logits)
         fm = binary_metrics(preds.label, preds.prob)
         vm = binary_metrics(*video_level(preds)[["label", "prob"]].T.values)
         row.update({"val_loss": val_loss, **prefixed(fm, "val_"), **prefixed(vm, "val_video_", ("acc", "f1", "auc")),

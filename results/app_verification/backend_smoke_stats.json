@@ -1,0 +1,131 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "efficientnet_b4",
+    "source_run": "cv_efficientnet_b4_A_f0",
+    "input_size": 224,
+    "thresholds": {
+      "t": 0.5529799137011774,
+      "lo": 0.2629799137011771,
+      "hi": 0.5629799137011774
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "yunet"
+  },
+  "real_samples": [
+    [
+      true,
+      "authentic",
+      0.005
+    ],
+    [
+      true,
+      "authentic",
+      0.005
+    ],
+    [
+      true,
+      "authentic",
+      0.005
+    ],
+    [
+      true,
+      "authentic",
+      0.041
+    ],
+    [
+      true,
+      "authentic",
+      0.056
+    ]
+  ],
+  "fake_samples": [
+    [
+      true,
+      "manipulated",
+      0.992
+    ],
+    [
+      true,
+      "manipulated",
+      0.992
+    ],
+    [
+      true,
+      "manipulated",
+      0.994
+    ],
+    [
+      true,
+      "manipulated",
+      0.99
+    ],
+    [
+      true,
+      "manipulated",
+      0.967
+    ]
+  ],
+  "two_face_composite": {
+    "face_found": true,
+    "n_faces": 2,
+    "badge": "manipulated",
+    "prob": 0.9908397197723389,
+    "faces": [
+      {
+        "prob": 0.9908397197723389,
+        "badge": "manipulated",
+        "box": [
+          0.6407,
+          0.2759,
+          0.2015,
+          0.4533
+        ],
+        "face_score": 0.946
+      },
+      {
+        "prob": 0.007622241973876953,
+        "badge": "authentic",
+        "box": [
+          0.1757,
+          0.2613,
+          0.1971,
+          0.439
+        ],
+        "face_score": 0.944
+      }
+    ],
+    "latency_ms": {
+      "decode": 1.795099931769073,
+      "detect": 6.451399996876717,
+      "infer": 44.724400038830936,
+      "total": 52.970899967476726
+    }
+  },
+  "stats": {
+    "n": 11,
+    "no_face_rate": 0.0,
+    "decode": {
+      "mean": 0.9722636208276857,
+      "p50": 1.0749000357463956,
+      "p95": 1.4699999592266977
+    },
+    "detect": {
+      "mean": 7.942918180064722,
+      "p50": 6.516400026157498,
+      "p95": 15.247399976942688
+    },
+    "infer": {
+      "mean": 26.233663634312425,
+      "p50": 23.865199997089803,
+      "p95": 39.38750002998859
+    },
+    "total": {
+      "mean": 35.148845435204834,
+      "p50": 30.786899966187775,
+      "p95": 55.40650000330061
+    }
+  }
+}

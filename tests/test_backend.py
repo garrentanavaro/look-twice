@@ -109,6 +109,27 @@ def test_predict_no_face(onnx_path):
     c = TestClient(create_app(Predictor(onnx_path, NoFaceDetector()), Path("does-not-exist")))
     res = c.post("/predict", content=jpeg()).json()
     assert res["face_found"] is False and res["prob"] is None and res["badge"] == "no_face"
+    assert res["n_faces"] == 0 and res["faces"] == []
+
+
+class MultiFaceDetector:
+    def detect(self, img):
+        from looktwice.data.faces import Detection
+        h, w = img.shape[:2]
+        return [
+            Detection(w * 0.05, h * 0.1, w * 0.4, h * 0.6, 0.98),
+            Detection(w * 0.55, h * 0.2, w * 0.25, h * 0.4, 0.91),
+        ]
+
+
+def test_predict_multi_face_picks_highest_prob(onnx_path):
+    p = Predictor(onnx_path, MultiFaceDetector(), crop_size=96, max_faces=4)
+    c = TestClient(create_app(p, Path("does-not-exist")))
+    res = c.post("/predict", content=jpeg(seed=9)).json()
+    assert res["face_found"] and res["n_faces"] == 2 and len(res["faces"]) == 2
+    assert res["prob"] == pytest.approx(max(f["prob"] for f in res["faces"]), abs=1e-6)
+    p1 = Predictor(onnx_path, MultiFaceDetector(), crop_size=96, max_faces=1)
+    assert p1.predict(jpeg(seed=9))["n_faces"] == 1
 
 
 def test_predict_bad_input(client):

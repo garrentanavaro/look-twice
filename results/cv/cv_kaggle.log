@@ -1,0 +1,311 @@
+[{"stream_name":"stderr","time":6.509716319,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.509815156,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.33134914,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.331379569,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.331383371,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.331385855,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.907596506,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.907621578,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.907625149,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.907627797,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.025303195,"data":"Cloning into '/kaggle/working/look-twice'...\n"}
+,{"stream_name":"stderr","time":9.227698178,"data":"Cloning into '/kaggle/working/look-twice'...\n"}
+,{"stream_name":"stderr","time":9.227721808,"data":"\n"}
+,{"stream_name":"stderr","time":9.227729828,"data":"Cloning into '/kaggle/working/look-twice'...\n"}
+,{"stream_name":"stdout","time":13.79558579,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":14.099707442,"data":"  Checking if build backend supports build_editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":14.455222044,"data":"  Getting requirements to build editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":14.658199635999999,"data":"  Preparing editable metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":15.063599944,"data":"  Building editable for looktwice (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":16.369370713,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":16.369422111,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":16.369427624,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":18.662182059,"data":"INDEX: /kaggle/input/datasets/garrentanavaro/looktwice-faces/data/faces/crops_index.csv\n"}
+,{"stream_name":"stdout","time":18.662208033,"data":"label     0     1\n"}
+,{"stream_name":"stdout","time":18.66221274,"data":"split            \n"}
+,{"stream_name":"stdout","time":18.662216813,"data":"test    899   548\n"}
+,{"stream_name":"stdout","time":18.662220168,"data":"train  4604  4590\n"}
+,{"stream_name":"stdout","time":18.66222363,"data":"val    1026   572\n"}
+,{"stream_name":"stdout","time":36.117408,"data":"[1/18] cv_resnet50_B_f0: run val_actors=['03', '06', '11', '14']\r\n"}
+,{"stream_name":"stdout","time":36.827444067,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\r\n"}
+,{"stream_name":"stdout","time":36.92974856,"data":"\r\n"}
+,{"stream_name":"stdout","time":37.435513489,"data":"\rmodel.safetensors: reconstructing file:   0%|      |  0.00B /  102MB            \u001b[A\rmodel.safetensors: downloading bytes:                       |  0.00B            \r\n"}
+,{"stream_name":"stdout","time":37.535882532,"data":"\rmodel.safetensors: reconstructing file:   0%|      |  172kB /  102MB            \u001b[A\rmodel.safetensors: downloading bytes: ▉                     | 4.30MB            \r\n"}
+,{"stream_name":"stdout","time":37.63787516,"data":"\rmodel.safetensors: reconstructing file:   4%|▏     | 3.86MB /  102MB, 17.0kB/s  \u001b[A\rmodel.safetensors: downloading bytes: ██▋                   | 12.3MB,  425kB/s  \r\n"}
+,{"stream_name":"stdout","time":37.739235513,"data":"\rmodel.safetensors: reconstructing file:   7%|▍     | 6.75MB /  102MB,  380kB/s  \u001b[A\r\n"}
+,{"stream_name":"stdout","time":37.840749196,"data":"\rmodel.safetensors: reconstructing file:   9%|▌     | 9.24MB /  102MB,  660kB/s  \u001b[A\r\n"}
+,{"stream_name":"stdout","time":37.942196116,"data":"\rmodel.safetensors: reconstructing file:  11%|▋     | 11.7MB /  102MB,  897kB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████                  | 18.7MB, 1.64MB/s  \r\n"}
+,{"stream_name":"stdout","time":38.044305225,"data":"\rmodel.safetensors: reconstructing file:  14%|▊     | 14.5MB /  102MB, 1.13MB/s  \u001b[A\r\n"}
+,{"stream_name":"stdout","time":38.145467629,"data":"\rmodel.safetensors: reconstructing file:  19%|█▏    | 19.2MB /  102MB, 1.39MB/s  \u001b[A\rmodel.safetensors: downloading bytes: █████▉                | 27.8MB, 2.04MB/s  \r\n"}
+,{"stream_name":"stdout","time":38.246786098,"data":"\rmodel.safetensors: reconstructing file:  24%|█▍    | 24.9MB /  102MB, 1.84MB/s  \u001b[A\r\n"}
+,{"stream_name":"stdout","time":38.348782753,"data":"\rmodel.safetensors: reconstructing file:  29%|█▊    | 30.0MB /  102MB, 2.37MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ███████▌              | 34.9MB, 2.93MB/s  \r\n"}
+,{"stream_name":"stdout","time":38.551608522,"data":"\rmodel.safetensors: reconstructing file:  35%|██    | 35.4MB /  102MB, 2.84MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████▍             | 39.4MB, 3.28MB/s  \rmodel.safetensors: downloading bytes: █████████▌            | 44.7MB, 3.67MB/s  \r\n"}
+,{"stream_name":"stdout","time":38.653817118,"data":"\rmodel.safetensors: reconstructing file:  45%|██▋   | 46.1MB /  102MB, 3.72MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ██████████▌           | 49.3MB, 4.15MB/s  \r\n"}
+,{"stream_name":"stdout","time":38.754850415,"data":"\rmodel.safetensors: reconstructing file:  50%|███   | 51.5MB /  102MB, 4.28MB/s  \u001b[A\r\n"}
+,{"stream_name":"stdout","time":38.856047651,"data":"\rmodel.safetensors: reconstructing file:  57%|███▍  | 58.6MB /  102MB, 4.76MB/s  \u001b[A\rmodel.safetensors: downloading bytes: █████████████▎        | 61.9MB, 4.89MB/s  \r\n"}
+,{"stream_name":"stdout","time":39.060301195,"data":"\rmodel.safetensors: reconstructing file:  63%|███▊  | 64.7MB /  102MB, 5.39MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ███████████████▌      | 72.2MB, 5.85MB/s  \r\n"}
+,{"stream_name":"stdout","time":39.162186353,"data":"\rmodel.safetensors: reconstructing file:  81%|████▊ | 83.2MB /  102MB, 6.38MB/s  \u001b[A\rmodel.safetensors: downloading bytes: █████████████████▌    | 81.7MB, 6.53MB/s  \r\n"}
+,{"stream_name":"stdout","time":39.263198483,"data":"\rmodel.safetensors: reconstructing file:  92%|█████▌| 94.2MB /  102MB, 7.55MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ███████████████████▋  | 91.6MB, 7.36MB/s  \r\n"}
+,{"stream_name":"stdout","time":39.263260559,"data":"\rmodel.safetensors: reconstructing file: 100%|██████|  102MB /  102MB, 8.97MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ██████████████████████| 96.1MB, 8.55MB/s  \rmodel.safetensors: downloading bytes: ██████████████████████| 96.1MB, 8.55MB/s  \r\n"}
+,{"stream_name":"stdout","time":39.263266274,"data":"\rmodel.safetensors: reconstructing file: 100%|██████|  102MB /  102MB, 9.20MB/s  \r\n"}
+,{"stream_name":"stdout","time":40.022149605,"data":"[cv_resnet50_B_f0] device=cuda amp=True train=9194 val=1598 params=23.5M trainable=23.5M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":303.043396956,"data":"  ep01 lr=1.00e-04 train_loss=0.3851 val_loss=0.3334 val_auc=0.9486 val_f1=0.8235 video_auc=0.9766 (263s) *\r\n"}
+,{"stream_name":"stdout","time":349.442998295,"data":"  ep02 lr=9.96e-05 train_loss=0.2860 val_loss=0.4017 val_auc=0.9406 val_f1=0.7776 video_auc=0.9655 (46s)\r\n"}
+,{"stream_name":"stdout","time":392.764853633,"data":"  ep03 lr=9.84e-05 train_loss=0.2585 val_loss=0.3269 val_auc=0.9477 val_f1=0.8388 video_auc=0.9741 (43s)\r\n"}
+,{"stream_name":"stdout","time":437.291913539,"data":"  ep04 lr=9.65e-05 train_loss=0.2422 val_loss=0.3554 val_auc=0.9438 val_f1=0.8325 video_auc=0.9702 (45s)\r\n"}
+,{"stream_name":"stdout","time":481.539651414,"data":"  ep05 lr=9.38e-05 train_loss=0.2344 val_loss=0.3406 val_auc=0.9419 val_f1=0.8266 video_auc=0.9735 (44s)\r\n"}
+,{"stream_name":"stdout","time":525.156353852,"data":"  ep06 lr=9.05e-05 train_loss=0.2140 val_loss=0.3500 val_auc=0.9438 val_f1=0.8036 video_auc=0.9718 (44s)\r\n"}
+,{"stream_name":"stdout","time":525.156388301,"data":"  early stop at epoch 6 (best val_auc=0.9486 @ 1)\r\n"}
+,{"stream_name":"stdout","time":525.196491173,"data":"[2/18] cv_resnet50_B_f1: run val_actors=['05', '08', '17', '25']\r\n"}
+,{"stream_name":"stdout","time":525.704161268,"data":"[cv_resnet50_B_f1] device=cuda amp=True train=8651 val=981 params=23.5M trainable=23.5M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":566.972271881,"data":"  ep01 lr=1.00e-04 train_loss=0.4055 val_loss=0.3031 val_auc=0.9712 val_f1=0.8248 video_auc=0.9969 (41s) *\r\n"}
+,{"stream_name":"stdout","time":606.983765585,"data":"  ep02 lr=9.96e-05 train_loss=0.3025 val_loss=0.3419 val_auc=0.9594 val_f1=0.7644 video_auc=0.9839 (40s)\r\n"}
+,{"stream_name":"stdout","time":647.541402318,"data":"  ep03 lr=9.84e-05 train_loss=0.2728 val_loss=0.3852 val_auc=0.9557 val_f1=0.7387 video_auc=0.9745 (41s)\r\n"}
+,{"stream_name":"stdout","time":687.686461148,"data":"  ep04 lr=9.65e-05 train_loss=0.2543 val_loss=0.2234 val_auc=0.9794 val_f1=0.8842 video_auc=0.9897 (40s) *\r\n"}
+,{"stream_name":"stdout","time":728.197576457,"data":"  ep05 lr=9.38e-05 train_loss=0.2400 val_loss=0.2416 val_auc=0.9676 val_f1=0.8535 video_auc=0.9884 (40s)\r\n"}
+,{"stream_name":"stdout","time":768.635738698,"data":"  ep06 lr=9.05e-05 train_loss=0.2219 val_loss=0.2223 val_auc=0.9740 val_f1=0.8866 video_auc=0.9857 (40s)\r\n"}
+,{"stream_name":"stdout","time":808.89074819,"data":"  ep07 lr=8.64e-05 train_loss=0.2226 val_loss=0.2228 val_auc=0.9709 val_f1=0.8819 video_auc=0.9861 (40s)\r\n"}
+,{"stream_name":"stdout","time":849.084535455,"data":"  ep08 lr=8.19e-05 train_loss=0.2040 val_loss=0.2276 val_auc=0.9744 val_f1=0.8724 video_auc=0.9879 (40s)\r\n"}
+,{"stream_name":"stdout","time":889.480994823,"data":"  ep09 lr=7.68e-05 train_loss=0.1934 val_loss=0.2457 val_auc=0.9631 val_f1=0.8429 video_auc=0.9866 (40s)\r\n"}
+,{"stream_name":"stdout","time":889.481051455,"data":"  early stop at epoch 9 (best val_auc=0.9794 @ 4)\r\n"}
+,{"stream_name":"stdout","time":889.570940809,"data":"[3/18] cv_resnet50_B_f2: run val_actors=['15', '18', '22', '26']\r\n"}
+,{"stream_name":"stdout","time":890.077234365,"data":"[cv_resnet50_B_f2] device=cuda amp=True train=7997 val=1092 params=23.5M trainable=23.5M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":928.408872396,"data":"  ep01 lr=1.00e-04 train_loss=0.3800 val_loss=0.3018 val_auc=0.9325 val_f1=0.7579 video_auc=0.9496 (38s) *\r\n"}
+,{"stream_name":"stdout","time":966.160375695,"data":"  ep02 lr=9.96e-05 train_loss=0.2792 val_loss=0.3108 val_auc=0.9417 val_f1=0.7685 video_auc=0.9567 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1003.861364555,"data":"  ep03 lr=9.84e-05 train_loss=0.2479 val_loss=0.3293 val_auc=0.9453 val_f1=0.7488 video_auc=0.9517 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1041.728640675,"data":"  ep04 lr=9.65e-05 train_loss=0.2381 val_loss=0.2866 val_auc=0.9428 val_f1=0.7640 video_auc=0.9583 (38s)\r\n"}
+,{"stream_name":"stdout","time":1079.384437421,"data":"  ep05 lr=9.38e-05 train_loss=0.2213 val_loss=0.2850 val_auc=0.9529 val_f1=0.8000 video_auc=0.9646 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1117.336743454,"data":"  ep06 lr=9.05e-05 train_loss=0.2045 val_loss=0.3522 val_auc=0.9338 val_f1=0.7213 video_auc=0.9529 (38s)\r\n"}
+,{"stream_name":"stdout","time":1155.002062418,"data":"  ep07 lr=8.64e-05 train_loss=0.2023 val_loss=0.3944 val_auc=0.9301 val_f1=0.7253 video_auc=0.9546 (38s)\r\n"}
+,{"stream_name":"stdout","time":1192.726871491,"data":"  ep08 lr=8.19e-05 train_loss=0.1982 val_loss=0.5718 val_auc=0.9264 val_f1=0.5939 video_auc=0.9417 (38s)\r\n"}
+,{"stream_name":"stdout","time":1230.413942455,"data":"  ep09 lr=7.68e-05 train_loss=0.1834 val_loss=0.3667 val_auc=0.9238 val_f1=0.7216 video_auc=0.9396 (38s)\r\n"}
+,{"stream_name":"stdout","time":1268.138432373,"data":"  ep10 lr=7.13e-05 train_loss=0.1747 val_loss=0.5255 val_auc=0.9230 val_f1=0.6537 video_auc=0.9379 (38s)\r\n"}
+,{"stream_name":"stdout","time":1268.14083083,"data":"  early stop at epoch 10 (best val_auc=0.9529 @ 5)\r\n"}
+,{"stream_name":"stdout","time":1268.224282536,"data":"[4/18] cv_resnet50_B_f3: run val_actors=['12', '13', '21', '24']\r\n"}
+,{"stream_name":"stdout","time":1268.680237394,"data":"[cv_resnet50_B_f3] device=cuda amp=True train=8054 val=1191 params=23.5M trainable=23.5M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":1307.32512175,"data":"  ep01 lr=1.00e-04 train_loss=0.3943 val_loss=0.7320 val_auc=0.9182 val_f1=0.3909 video_auc=0.9480 (39s) *\r\n"}
+,{"stream_name":"stdout","time":1345.694236814,"data":"  ep02 lr=9.96e-05 train_loss=0.2954 val_loss=0.2970 val_auc=0.9292 val_f1=0.7639 video_auc=0.9565 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1383.77913517,"data":"  ep03 lr=9.84e-05 train_loss=0.2595 val_loss=0.2839 val_auc=0.9076 val_f1=0.8000 video_auc=0.9332 (38s)\r\n"}
+,{"stream_name":"stdout","time":1421.923689855,"data":"  ep04 lr=9.65e-05 train_loss=0.2434 val_loss=0.4660 val_auc=0.9343 val_f1=0.5431 video_auc=0.9569 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1460.183407095,"data":"  ep05 lr=9.38e-05 train_loss=0.2371 val_loss=0.2862 val_auc=0.9110 val_f1=0.7401 video_auc=0.9495 (38s)\r\n"}
+,{"stream_name":"stdout","time":1498.384271036,"data":"  ep06 lr=9.05e-05 train_loss=0.2224 val_loss=0.2629 val_auc=0.9419 val_f1=0.7713 video_auc=0.9620 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1536.439589358,"data":"  ep07 lr=8.64e-05 train_loss=0.2057 val_loss=0.2441 val_auc=0.9398 val_f1=0.8282 video_auc=0.9705 (38s)\r\n"}
+,{"stream_name":"stdout","time":1574.333502767,"data":"  ep08 lr=8.19e-05 train_loss=0.1979 val_loss=0.2679 val_auc=0.8829 val_f1=0.8036 video_auc=0.9286 (38s)\r\n"}
+,{"stream_name":"stdout","time":1612.552284631,"data":"  ep09 lr=7.68e-05 train_loss=0.1919 val_loss=0.2743 val_auc=0.9356 val_f1=0.7644 video_auc=0.9689 (38s)\r\n"}
+,{"stream_name":"stdout","time":1650.601351116,"data":"  ep10 lr=7.13e-05 train_loss=0.1825 val_loss=0.2649 val_auc=0.9104 val_f1=0.7877 video_auc=0.9488 (38s)\r\n"}
+,{"stream_name":"stdout","time":1688.478879328,"data":"  ep11 lr=6.55e-05 train_loss=0.1678 val_loss=0.2839 val_auc=0.9106 val_f1=0.7521 video_auc=0.9429 (38s)\r\n"}
+,{"stream_name":"stdout","time":1688.478908211,"data":"  early stop at epoch 11 (best val_auc=0.9419 @ 6)\r\n"}
+,{"stream_name":"stdout","time":1688.566406551,"data":"[5/18] cv_resnet50_B_f4: run val_actors=['01', '16', '20', '27']\r\n"}
+,{"stream_name":"stdout","time":1689.024476366,"data":"[cv_resnet50_B_f4] device=cuda amp=True train=7973 val=1271 params=23.5M trainable=23.5M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":1727.214268963,"data":"  ep01 lr=1.00e-04 train_loss=0.3888 val_loss=0.4168 val_auc=0.9069 val_f1=0.6394 video_auc=0.9637 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1765.415481036,"data":"  ep02 lr=9.96e-05 train_loss=0.2862 val_loss=0.2952 val_auc=0.9210 val_f1=0.7739 video_auc=0.9788 (38s) *\r\n"}
+,{"stream_name":"stdout","time":1803.644586786,"data":"  ep03 lr=9.84e-05 train_loss=0.2600 val_loss=0.3270 val_auc=0.9051 val_f1=0.7222 video_auc=0.9667 (38s)\r\n"}
+,{"stream_name":"stdout","time":1841.778608633,"data":"  ep04 lr=9.65e-05 train_loss=0.2355 val_loss=0.5510 val_auc=0.9044 val_f1=0.5616 video_auc=0.9589 (38s)\r\n"}
+,{"stream_name":"stdout","time":1879.786455979,"data":"  ep05 lr=9.38e-05 train_loss=0.2269 val_loss=0.3111 val_auc=0.8985 val_f1=0.7128 video_auc=0.9631 (38s)\r\n"}
+,{"stream_name":"stdout","time":1917.642459001,"data":"  ep06 lr=9.05e-05 train_loss=0.2137 val_loss=0.5484 val_auc=0.8861 val_f1=0.5674 video_auc=0.9434 (38s)\r\n"}
+,{"stream_name":"stdout","time":1955.698488829,"data":"  ep07 lr=8.64e-05 train_loss=0.2070 val_loss=0.3283 val_auc=0.9039 val_f1=0.7404 video_auc=0.9716 (38s)\r\n"}
+,{"stream_name":"stdout","time":1955.698528032,"data":"  early stop at epoch 7 (best val_auc=0.9210 @ 2)\r\n"}
+,{"stream_name":"stdout","time":1955.790321384,"data":"[6/18] cv_resnet50_B_f5: run val_actors=['10', '19', '23', '28']\r\n"}
+,{"stream_name":"stdout","time":1956.246668028,"data":"[cv_resnet50_B_f5] device=cuda amp=True train=8628 val=1196 params=23.5M trainable=23.5M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":1997.222910008,"data":"  ep01 lr=1.00e-04 train_loss=0.3867 val_loss=0.3385 val_auc=0.9448 val_f1=0.7788 video_auc=0.9716 (41s) *\r\n"}
+,{"stream_name":"stdout","time":2037.980080107,"data":"  ep02 lr=9.96e-05 train_loss=0.2914 val_loss=0.6125 val_auc=0.9042 val_f1=0.6441 video_auc=0.9341 (41s)\r\n"}
+,{"stream_name":"stdout","time":2078.720514493,"data":"  ep03 lr=9.84e-05 train_loss=0.2627 val_loss=0.2740 val_auc=0.9652 val_f1=0.8256 video_auc=0.9871 (41s) *\r\n"}
+,{"stream_name":"stdout","time":2119.380476017,"data":"  ep04 lr=9.65e-05 train_loss=0.2387 val_loss=0.4290 val_auc=0.9354 val_f1=0.7215 video_auc=0.9530 (41s)\r\n"}
+,{"stream_name":"stdout","time":2159.883677113,"data":"  ep05 lr=9.38e-05 train_loss=0.2258 val_loss=0.3020 val_auc=0.9446 val_f1=0.8179 video_auc=0.9685 (41s)\r\n"}
+,{"stream_name":"stdout","time":2200.398713878,"data":"  ep06 lr=9.05e-05 train_loss=0.2210 val_loss=0.2969 val_auc=0.9423 val_f1=0.8294 video_auc=0.9680 (41s)\r\n"}
+,{"stream_name":"stdout","time":2241.26788031,"data":"  ep07 lr=8.64e-05 train_loss=0.2059 val_loss=0.4334 val_auc=0.9315 val_f1=0.7314 video_auc=0.9491 (41s)\r\n"}
+,{"stream_name":"stdout","time":2282.289233521,"data":"  ep08 lr=8.19e-05 train_loss=0.1962 val_loss=0.2930 val_auc=0.9437 val_f1=0.8393 video_auc=0.9535 (41s)\r\n"}
+,{"stream_name":"stdout","time":2282.289271844,"data":"  early stop at epoch 8 (best val_auc=0.9652 @ 3)\r\n"}
+,{"stream_name":"stdout","time":2282.368823353,"data":"[7/18] cv_xception_B_f0: run val_actors=['03', '06', '11', '14']\r\n"}
+,{"stream_name":"stdout","time":2282.674235363,"data":"Downloading: \"https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-cadene/xception-43020ad28.pth\" to /root/.cache/torch/hub/checkpoints/xception-43020ad28.pth\r\n"}
+,{"stream_name":"stdout","time":2283.43681737,"data":"[cv_xception_B_f0] device=cuda amp=True train=9194 val=1598 params=20.8M trainable=20.8M mean=(0.5, 0.5, 0.5) std=(0.5, 0.5, 0.5)\r\n"}
+,{"stream_name":"stdout","time":2358.442979724,"data":"  ep01 lr=1.00e-04 train_loss=0.3750 val_loss=0.3142 val_auc=0.9492 val_f1=0.8461 video_auc=0.9714 (75s) *\r\n"}
+,{"stream_name":"stdout","time":2427.954222119,"data":"  ep02 lr=9.96e-05 train_loss=0.2605 val_loss=0.3519 val_auc=0.9361 val_f1=0.8117 video_auc=0.9658 (69s)\r\n"}
+,{"stream_name":"stdout","time":2496.896132456,"data":"  ep03 lr=9.84e-05 train_loss=0.2290 val_loss=0.3318 val_auc=0.9417 val_f1=0.8400 video_auc=0.9702 (69s)\r\n"}
+,{"stream_name":"stdout","time":2565.275555731,"data":"  ep04 lr=9.65e-05 train_loss=0.2117 val_loss=0.3218 val_auc=0.9446 val_f1=0.8492 video_auc=0.9688 (68s)\r\n"}
+,{"stream_name":"stdout","time":2634.135948971,"data":"  ep05 lr=9.38e-05 train_loss=0.2044 val_loss=0.3430 val_auc=0.9334 val_f1=0.8311 video_auc=0.9656 (69s)\r\n"}
+,{"stream_name":"stdout","time":2703.241328361,"data":"  ep06 lr=9.05e-05 train_loss=0.1896 val_loss=0.3609 val_auc=0.9271 val_f1=0.8316 video_auc=0.9628 (69s)\r\n"}
+,{"stream_name":"stdout","time":2703.241368167,"data":"  early stop at epoch 6 (best val_auc=0.9492 @ 1)\r\n"}
+,{"stream_name":"stdout","time":2703.368005262,"data":"[8/18] cv_xception_B_f1: run val_actors=['05', '08', '17', '25']\r\n"}
+,{"stream_name":"stdout","time":2703.876129572,"data":"[cv_xception_B_f1] device=cuda amp=True train=8651 val=981 params=20.8M trainable=20.8M mean=(0.5, 0.5, 0.5) std=(0.5, 0.5, 0.5)\r\n"}
+,{"stream_name":"stdout","time":2767.63263551,"data":"  ep01 lr=1.00e-04 train_loss=0.3963 val_loss=0.2642 val_auc=0.9696 val_f1=0.8455 video_auc=0.9924 (64s) *\r\n"}
+,{"stream_name":"stdout","time":2831.576455732,"data":"  ep02 lr=9.96e-05 train_loss=0.2732 val_loss=0.2863 val_auc=0.9258 val_f1=0.8351 video_auc=0.9553 (64s)\r\n"}
+,{"stream_name":"stdout","time":2895.64388476,"data":"  ep03 lr=9.84e-05 train_loss=0.2442 val_loss=0.2468 val_auc=0.9629 val_f1=0.8796 video_auc=0.9848 (64s)\r\n"}
+,{"stream_name":"stdout","time":2959.363398058,"data":"  ep04 lr=9.65e-05 train_loss=0.2233 val_loss=0.2499 val_auc=0.9668 val_f1=0.8667 video_auc=0.9839 (64s)\r\n"}
+,{"stream_name":"stdout","time":3023.02770538,"data":"  ep05 lr=9.38e-05 train_loss=0.2093 val_loss=0.2897 val_auc=0.9582 val_f1=0.8447 video_auc=0.9727 (64s)\r\n"}
+,{"stream_name":"stdout","time":3086.762907857,"data":"  ep06 lr=9.05e-05 train_loss=0.1979 val_loss=0.2146 val_auc=0.9685 val_f1=0.8923 video_auc=0.9794 (64s)\r\n"}
+,{"stream_name":"stdout","time":3086.762945042,"data":"  early stop at epoch 6 (best val_auc=0.9696 @ 1)\r\n"}
+,{"stream_name":"stdout","time":3086.89333538,"data":"[9/18] cv_xception_B_f2: run val_actors=['15', '18', '22', '26']\r\n"}
+,{"stream_name":"stdout","time":3087.400987061,"data":"[cv_xception_B_f2] device=cuda amp=True train=7997 val=1092 params=20.8M trainable=20.8M mean=(0.5, 0.5, 0.5) std=(0.5, 0.5, 0.5)\r\n"}
+,{"stream_name":"stdout","time":3147.260306229,"data":"  ep01 lr=1.00e-04 train_loss=0.3782 val_loss=0.2830 val_auc=0.9485 val_f1=0.7796 video_auc=0.9713 (60s) *\r\n"}
+,{"stream_name":"stdout","time":3206.673910791,"data":"  ep02 lr=9.96e-05 train_loss=0.2512 val_loss=0.3728 val_auc=0.9390 val_f1=0.7411 video_auc=0.9567 (59s)\r\n"}
+,{"stream_name":"stdout","time":3265.7640823,"data":"  ep03 lr=9.84e-05 train_loss=0.2251 val_loss=0.3044 val_auc=0.9495 val_f1=0.7725 video_auc=0.9571 (59s) *\r\n"}
+,{"stream_name":"stdout","time":3325.155194782,"data":"  ep04 lr=9.65e-05 train_loss=0.2074 val_loss=0.3323 val_auc=0.9491 val_f1=0.7760 video_auc=0.9575 (59s)\r\n"}
+,{"stream_name":"stdout","time":3384.726151581,"data":"  ep05 lr=9.38e-05 train_loss=0.1934 val_loss=0.4116 val_auc=0.9385 val_f1=0.7102 video_auc=0.9492 (60s)\r\n"}
+,{"stream_name":"stdout","time":3444.139557887,"data":"  ep06 lr=9.05e-05 train_loss=0.1822 val_loss=0.5311 val_auc=0.9363 val_f1=0.6268 video_auc=0.9471 (59s)\r\n"}
+,{"stream_name":"stdout","time":3503.388908273,"data":"  ep07 lr=8.64e-05 train_loss=0.1762 val_loss=0.4764 val_auc=0.9349 val_f1=0.6552 video_auc=0.9450 (59s)\r\n"}
+,{"stream_name":"stdout","time":3562.72594922,"data":"  ep08 lr=8.19e-05 train_loss=0.1707 val_loss=0.3800 val_auc=0.9415 val_f1=0.7190 video_auc=0.9450 (59s)\r\n"}
+,{"stream_name":"stdout","time":3562.725988024,"data":"  early stop at epoch 8 (best val_auc=0.9495 @ 3)\r\n"}
+,{"stream_name":"stdout","time":3562.847196155,"data":"[10/18] cv_xception_B_f3: run val_actors=['12', '13', '21', '24']\r\n"}
+,{"stream_name":"stdout","time":3563.355712964,"data":"[cv_xception_B_f3] device=cuda amp=True train=8054 val=1191 params=20.8M trainable=20.8M mean=(0.5, 0.5, 0.5) std=(0.5, 0.5, 0.5)\r\n"}
+,{"stream_name":"stdout","time":3623.941451624,"data":"  ep01 lr=1.00e-04 train_loss=0.3869 val_loss=0.3692 val_auc=0.9008 val_f1=0.7318 video_auc=0.9266 (61s) *\r\n"}
+,{"stream_name":"stdout","time":3683.3853274,"data":"  ep02 lr=9.96e-05 train_loss=0.2678 val_loss=0.2942 val_auc=0.9166 val_f1=0.8393 video_auc=0.9526 (59s) *\r\n"}
+,{"stream_name":"stdout","time":3743.2028054,"data":"  ep03 lr=9.84e-05 train_loss=0.2355 val_loss=0.2991 val_auc=0.9087 val_f1=0.8011 video_auc=0.9363 (60s)\r\n"}
+,{"stream_name":"stdout","time":3803.369653619,"data":"  ep04 lr=9.65e-05 train_loss=0.2172 val_loss=0.3717 val_auc=0.8959 val_f1=0.6271 video_auc=0.9286 (60s)\r\n"}
+,{"stream_name":"stdout","time":3863.386087743,"data":"  ep05 lr=9.38e-05 train_loss=0.2054 val_loss=0.3385 val_auc=0.9128 val_f1=0.6935 video_auc=0.9391 (60s)\r\n"}
+,{"stream_name":"stdout","time":3923.000253436,"data":"  ep06 lr=9.05e-05 train_loss=0.1919 val_loss=0.2771 val_auc=0.9185 val_f1=0.7607 video_auc=0.9472 (60s) *\r\n"}
+,{"stream_name":"stdout","time":3982.76661028,"data":"  ep07 lr=8.64e-05 train_loss=0.1857 val_loss=0.2628 val_auc=0.9184 val_f1=0.8090 video_auc=0.9394 (60s)\r\n"}
+,{"stream_name":"stdout","time":4042.8327045,"data":"  ep08 lr=8.19e-05 train_loss=0.1823 val_loss=0.2393 val_auc=0.9227 val_f1=0.8387 video_auc=0.9542 (60s) *\r\n"}
+,{"stream_name":"stdout","time":4102.904824817,"data":"  ep09 lr=7.68e-05 train_loss=0.1710 val_loss=0.2410 val_auc=0.9171 val_f1=0.8187 video_auc=0.9573 (60s)\r\n"}
+,{"stream_name":"stdout","time":4162.632826832,"data":"  ep10 lr=7.13e-05 train_loss=0.1679 val_loss=0.2781 val_auc=0.8867 val_f1=0.7529 video_auc=0.9193 (60s)\r\n"}
+,{"stream_name":"stdout","time":4222.73891887,"data":"  ep11 lr=6.55e-05 train_loss=0.1630 val_loss=0.2816 val_auc=0.9198 val_f1=0.7677 video_auc=0.9511 (60s)\r\n"}
+,{"stream_name":"stdout","time":4282.309560927,"data":"  ep12 lr=5.94e-05 train_loss=0.1617 val_loss=0.3071 val_auc=0.9071 val_f1=0.7719 video_auc=0.9460 (60s)\r\n"}
+,{"stream_name":"stdout","time":4341.695303921,"data":"  ep13 lr=5.31e-05 train_loss=0.1565 val_loss=0.2697 val_auc=0.8993 val_f1=0.7978 video_auc=0.9394 (59s)\r\n"}
+,{"stream_name":"stdout","time":4341.69533317,"data":"  early stop at epoch 13 (best val_auc=0.9227 @ 8)\r\n"}
+,{"stream_name":"stdout","time":4341.77193132,"data":"[11/18] cv_xception_B_f4: run val_actors=['01', '16', '20', '27']\r\n"}
+,{"stream_name":"stdout","time":4342.280074527,"data":"[cv_xception_B_f4] device=cuda amp=True train=7973 val=1271 params=20.8M trainable=20.8M mean=(0.5, 0.5, 0.5) std=(0.5, 0.5, 0.5)\r\n"}
+,{"stream_name":"stdout","time":4402.433199226,"data":"  ep01 lr=1.00e-04 train_loss=0.3881 val_loss=0.3137 val_auc=0.9158 val_f1=0.7648 video_auc=0.9770 (60s) *\r\n"}
+,{"stream_name":"stdout","time":4461.744894682,"data":"  ep02 lr=9.96e-05 train_loss=0.2577 val_loss=0.2945 val_auc=0.9155 val_f1=0.7681 video_auc=0.9722 (59s)\r\n"}
+,{"stream_name":"stdout","time":4521.146585803,"data":"  ep03 lr=9.84e-05 train_loss=0.2349 val_loss=0.3952 val_auc=0.9065 val_f1=0.6420 video_auc=0.9589 (59s)\r\n"}
+,{"stream_name":"stdout","time":4580.799209102,"data":"  ep04 lr=9.65e-05 train_loss=0.2124 val_loss=0.2985 val_auc=0.9210 val_f1=0.7177 video_auc=0.9749 (60s) *\r\n"}
+,{"stream_name":"stdout","time":4640.702941938,"data":"  ep05 lr=9.38e-05 train_loss=0.2028 val_loss=0.2856 val_auc=0.9113 val_f1=0.7800 video_auc=0.9761 (60s)\r\n"}
+,{"stream_name":"stdout","time":4699.805258129,"data":"  ep06 lr=9.05e-05 train_loss=0.1921 val_loss=0.4070 val_auc=0.8819 val_f1=0.6471 video_auc=0.9422 (59s)\r\n"}
+,{"stream_name":"stdout","time":4759.48789503,"data":"  ep07 lr=8.64e-05 train_loss=0.1859 val_loss=0.4060 val_auc=0.9068 val_f1=0.6654 video_auc=0.9601 (60s)\r\n"}
+,{"stream_name":"stdout","time":4819.11663685,"data":"  ep08 lr=8.19e-05 train_loss=0.1824 val_loss=0.2831 val_auc=0.9161 val_f1=0.7696 video_auc=0.9819 (60s)\r\n"}
+,{"stream_name":"stdout","time":4878.698877701,"data":"  ep09 lr=7.68e-05 train_loss=0.1693 val_loss=0.3806 val_auc=0.9166 val_f1=0.6790 video_auc=0.9764 (60s)\r\n"}
+,{"stream_name":"stdout","time":4878.698907354,"data":"  early stop at epoch 9 (best val_auc=0.9210 @ 4)\r\n"}
+,{"stream_name":"stdout","time":4878.84475868,"data":"[12/18] cv_xception_B_f5: run val_actors=['10', '19', '23', '28']\r\n"}
+,{"stream_name":"stdout","time":4879.300905986,"data":"[cv_xception_B_f5] device=cuda amp=True train=8628 val=1196 params=20.8M trainable=20.8M mean=(0.5, 0.5, 0.5) std=(0.5, 0.5, 0.5)\r\n"}
+,{"stream_name":"stdout","time":4943.54196348,"data":"  ep01 lr=1.00e-04 train_loss=0.3738 val_loss=0.3032 val_auc=0.9561 val_f1=0.8089 video_auc=0.9734 (64s) *\r\n"}
+,{"stream_name":"stdout","time":5007.800697237,"data":"  ep02 lr=9.96e-05 train_loss=0.2597 val_loss=0.2984 val_auc=0.9471 val_f1=0.8159 video_auc=0.9716 (64s)\r\n"}
+,{"stream_name":"stdout","time":5071.449170174,"data":"  ep03 lr=9.84e-05 train_loss=0.2330 val_loss=0.2739 val_auc=0.9616 val_f1=0.8462 video_auc=0.9799 (64s) *\r\n"}
+,{"stream_name":"stdout","time":5134.887835001,"data":"  ep04 lr=9.65e-05 train_loss=0.2076 val_loss=0.3214 val_auc=0.9447 val_f1=0.8275 video_auc=0.9649 (63s)\r\n"}
+,{"stream_name":"stdout","time":5198.222591659,"data":"  ep05 lr=9.38e-05 train_loss=0.1956 val_loss=0.3567 val_auc=0.9455 val_f1=0.7926 video_auc=0.9667 (63s)\r\n"}
+,{"stream_name":"stdout","time":5261.880246245,"data":"  ep06 lr=9.05e-05 train_loss=0.1898 val_loss=0.3197 val_auc=0.9527 val_f1=0.8210 video_auc=0.9669 (64s)\r\n"}
+,{"stream_name":"stdout","time":5325.97316935,"data":"  ep07 lr=8.64e-05 train_loss=0.1847 val_loss=0.3378 val_auc=0.9414 val_f1=0.8107 video_auc=0.9623 (64s)\r\n"}
+,{"stream_name":"stdout","time":5390.270611511,"data":"  ep08 lr=8.19e-05 train_loss=0.1749 val_loss=0.3214 val_auc=0.9497 val_f1=0.8151 video_auc=0.9724 (64s)\r\n"}
+,{"stream_name":"stdout","time":5390.2706449,"data":"  early stop at epoch 8 (best val_auc=0.9616 @ 3)\r\n"}
+,{"stream_name":"stdout","time":5390.355346616,"data":"[13/18] cv_efficientnet_b4_A_f0: run val_actors=['03', '06', '11', '14']\r\n"}
+,{"stream_name":"stdout","time":5390.760761166,"data":"\r\n"}
+,{"stream_name":"stdout","time":5391.169034153,"data":"\rmodel.safetensors: reconstructing file:   0%|      |  0.00B / 77.9MB            \u001b[A\rmodel.safetensors: downloading bytes:                       |  0.00B            \r\n"}
+,{"stream_name":"stdout","time":5391.575436501,"data":"\rmodel.safetensors: reconstructing file:   0%|      | 60.4kB / 77.9MB            \u001b[A\rmodel.safetensors: downloading bytes: ▎                     | 1.27MB            \rmodel.safetensors: downloading bytes: ███▎                  | 11.6MB,  126kB/s  \rmodel.safetensors: downloading bytes: ██████                | 21.6MB, 1.15MB/s  \rmodel.safetensors: downloading bytes: █████████▌            | 33.8MB, 2.12MB/s  \r\n"}
+,{"stream_name":"stdout","time":5392.084256568,"data":"\rmodel.safetensors: reconstructing file:  11%|▋     | 8.39MB / 77.9MB, 5.98kB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████████▋         | 44.9MB, 4.03MB/s  \rmodel.safetensors: downloading bytes: ███████████████       | 53.4MB, 4.68MB/s  \r\n"}
+,{"stream_name":"stdout","time":5392.185954704,"data":"\rmodel.safetensors: reconstructing file:  34%|██    | 26.5MB / 77.9MB,  821kB/s  \u001b[A\r\n"}
+,{"stream_name":"stdout","time":5392.38889493,"data":"\rmodel.safetensors: reconstructing file:  64%|███▊  | 49.7MB / 77.9MB, 2.53MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████████████▉     | 59.8MB, 5.26MB/s  \rmodel.safetensors: downloading bytes: ██████████████████▌   | 65.6MB, 5.53MB/s  \r\n"}
+,{"stream_name":"stdout","time":5392.4401547,"data":"\rmodel.safetensors: reconstructing file:  79%|████▋ | 61.4MB / 77.9MB, 4.96MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████████████████▎ | 72.0MB, 6.03MB/s  \rmodel.safetensors: downloading bytes: ██████████████████████| 73.8MB, 6.71MB/s  \rmodel.safetensors: downloading bytes: ██████████████████████| 73.8MB, 6.71MB/s  \r\n"}
+,{"stream_name":"stdout","time":5392.446499801,"data":"\rmodel.safetensors: reconstructing file: 100%|██████| 77.9MB / 77.9MB, 7.30MB/s  \r\n"}
+,{"stream_name":"stdout","time":5392.845704619,"data":"[cv_efficientnet_b4_A_f0] device=cuda amp=True train=9194 val=1598 params=17.6M trainable=17.6M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":5477.150689108,"data":"  ep01 lr=1.00e-03 train_loss=0.5002 val_loss=0.3387 val_auc=0.9451 val_f1=0.8217 video_auc=0.9828 (84s) *\r\n"}
+,{"stream_name":"stdout","time":5558.053936529,"data":"  ep02 lr=1.00e-03 train_loss=0.3081 val_loss=0.3452 val_auc=0.9394 val_f1=0.8196 video_auc=0.9698 (81s)\r\n"}
+,{"stream_name":"stdout","time":5638.987053728,"data":"  ep03 lr=1.00e-03 train_loss=0.2759 val_loss=0.3216 val_auc=0.9523 val_f1=0.8279 video_auc=0.9834 (81s) *\r\n"}
+,{"stream_name":"stdout","time":5719.964949591,"data":"  ep04 lr=1.00e-03 train_loss=0.2791 val_loss=0.3965 val_auc=0.9329 val_f1=0.7920 video_auc=0.9626 (81s)\r\n"}
+,{"stream_name":"stdout","time":5800.784013802,"data":"  ep05 lr=1.00e-03 train_loss=0.2748 val_loss=0.3289 val_auc=0.9450 val_f1=0.8552 video_auc=0.9764 (81s)\r\n"}
+,{"stream_name":"stdout","time":5881.505909693,"data":"  ep06 lr=1.00e-03 train_loss=0.2783 val_loss=0.3182 val_auc=0.9473 val_f1=0.8310 video_auc=0.9822 (81s)\r\n"}
+,{"stream_name":"stdout","time":5962.330545888,"data":"  ep07 lr=1.00e-03 train_loss=0.2736 val_loss=0.3812 val_auc=0.9207 val_f1=0.8000 video_auc=0.9584 (81s)\r\n"}
+,{"stream_name":"stdout","time":6043.323280188,"data":"  ep08 lr=1.00e-03 train_loss=0.2712 val_loss=0.3063 val_auc=0.9485 val_f1=0.8654 video_auc=0.9769 (81s)\r\n"}
+,{"stream_name":"stdout","time":6043.323351442,"data":"  early stop at epoch 8 (best val_auc=0.9523 @ 3)\r\n"}
+,{"stream_name":"stdout","time":6043.457715364,"data":"[14/18] cv_efficientnet_b4_A_f1: run val_actors=['05', '08', '17', '25']\r\n"}
+,{"stream_name":"stdout","time":6043.863864878,"data":"[cv_efficientnet_b4_A_f1] device=cuda amp=True train=8651 val=981 params=17.6M trainable=17.6M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":6120.388763681,"data":"  ep01 lr=1.00e-03 train_loss=0.5195 val_loss=0.2737 val_auc=0.9527 val_f1=0.8190 video_auc=0.9808 (76s) *\r\n"}
+,{"stream_name":"stdout","time":6196.524967458,"data":"  ep02 lr=1.00e-03 train_loss=0.3138 val_loss=0.3845 val_auc=0.9500 val_f1=0.7733 video_auc=0.9870 (76s)\r\n"}
+,{"stream_name":"stdout","time":6272.387401171,"data":"  ep03 lr=1.00e-03 train_loss=0.2922 val_loss=0.2887 val_auc=0.9364 val_f1=0.8324 video_auc=0.9669 (76s)\r\n"}
+,{"stream_name":"stdout","time":6347.993274787,"data":"  ep04 lr=1.00e-03 train_loss=0.2805 val_loss=0.2708 val_auc=0.9542 val_f1=0.8279 video_auc=0.9714 (76s) *\r\n"}
+,{"stream_name":"stdout","time":6423.964737433,"data":"  ep05 lr=1.00e-03 train_loss=0.2871 val_loss=0.2816 val_auc=0.9302 val_f1=0.8401 video_auc=0.9472 (76s)\r\n"}
+,{"stream_name":"stdout","time":6499.72881555,"data":"  ep06 lr=1.00e-03 train_loss=0.2859 val_loss=0.2587 val_auc=0.9432 val_f1=0.8346 video_auc=0.9642 (76s)\r\n"}
+,{"stream_name":"stdout","time":6575.28896094,"data":"  ep07 lr=1.00e-03 train_loss=0.2815 val_loss=0.2554 val_auc=0.9518 val_f1=0.8381 video_auc=0.9852 (76s)\r\n"}
+,{"stream_name":"stdout","time":6650.893546624,"data":"  ep08 lr=1.00e-03 train_loss=0.2909 val_loss=0.2518 val_auc=0.9697 val_f1=0.8444 video_auc=0.9911 (76s) *\r\n"}
+,{"stream_name":"stdout","time":6726.748389751,"data":"  ep09 lr=1.00e-03 train_loss=0.2936 val_loss=0.2898 val_auc=0.9686 val_f1=0.7918 video_auc=0.9928 (76s)\r\n"}
+,{"stream_name":"stdout","time":6802.685826621,"data":"  ep10 lr=1.00e-03 train_loss=0.2712 val_loss=0.2650 val_auc=0.9468 val_f1=0.8258 video_auc=0.9674 (76s)\r\n"}
+,{"stream_name":"stdout","time":6880.072121447,"data":"  ep11 lr=1.00e-03 train_loss=0.2696 val_loss=0.2272 val_auc=0.9693 val_f1=0.8906 video_auc=0.9870 (77s)\r\n"}
+,{"stream_name":"stdout","time":6959.195414304,"data":"  ep12 lr=1.00e-03 train_loss=0.2742 val_loss=0.2557 val_auc=0.9649 val_f1=0.8818 video_auc=0.9870 (79s)\r\n"}
+,{"stream_name":"stdout","time":7037.686241517,"data":"  ep13 lr=1.00e-03 train_loss=0.2616 val_loss=0.2940 val_auc=0.9383 val_f1=0.8116 video_auc=0.9611 (78s)\r\n"}
+,{"stream_name":"stdout","time":7037.686276838,"data":"  early stop at epoch 13 (best val_auc=0.9697 @ 8)\r\n"}
+,{"stream_name":"stdout","time":7037.807536816,"data":"[15/18] cv_efficientnet_b4_A_f2: run val_actors=['15', '18', '22', '26']\r\n"}
+,{"stream_name":"stdout","time":7038.263932987,"data":"[cv_efficientnet_b4_A_f2] device=cuda amp=True train=7997 val=1092 params=17.6M trainable=17.6M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":7111.084805588,"data":"  ep01 lr=1.00e-03 train_loss=0.5100 val_loss=0.4319 val_auc=0.9374 val_f1=0.6885 video_auc=0.9537 (73s) *\r\n"}
+,{"stream_name":"stdout","time":7182.732085256,"data":"  ep02 lr=1.00e-03 train_loss=0.3026 val_loss=0.2883 val_auc=0.9687 val_f1=0.7963 video_auc=0.9804 (72s) *\r\n"}
+,{"stream_name":"stdout","time":7254.088194423,"data":"  ep03 lr=1.00e-03 train_loss=0.2712 val_loss=0.3948 val_auc=0.9416 val_f1=0.6640 video_auc=0.9508 (71s)\r\n"}
+,{"stream_name":"stdout","time":7325.12982317,"data":"  ep04 lr=1.00e-03 train_loss=0.2607 val_loss=0.2835 val_auc=0.9576 val_f1=0.7711 video_auc=0.9658 (71s)\r\n"}
+,{"stream_name":"stdout","time":7395.97322758,"data":"  ep05 lr=1.00e-03 train_loss=0.2567 val_loss=0.4685 val_auc=0.9521 val_f1=0.6406 video_auc=0.9562 (71s)\r\n"}
+,{"stream_name":"stdout","time":7466.930588989,"data":"  ep06 lr=1.00e-03 train_loss=0.2644 val_loss=0.2824 val_auc=0.9407 val_f1=0.8071 video_auc=0.9517 (71s)\r\n"}
+,{"stream_name":"stdout","time":7538.034282044,"data":"  ep07 lr=1.00e-03 train_loss=0.2601 val_loss=0.3447 val_auc=0.9505 val_f1=0.7330 video_auc=0.9621 (71s)\r\n"}
+,{"stream_name":"stdout","time":7538.03435821,"data":"  early stop at epoch 7 (best val_auc=0.9687 @ 2)\r\n"}
+,{"stream_name":"stdout","time":7538.152171156,"data":"[16/18] cv_efficientnet_b4_A_f3: run val_actors=['12', '13', '21', '24']\r\n"}
+,{"stream_name":"stdout","time":7538.557979218,"data":"[cv_efficientnet_b4_A_f3] device=cuda amp=True train=8054 val=1191 params=17.6M trainable=17.6M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":7611.070542789,"data":"  ep01 lr=1.00e-03 train_loss=0.5223 val_loss=0.2768 val_auc=0.9087 val_f1=0.7796 video_auc=0.9472 (72s) *\r\n"}
+,{"stream_name":"stdout","time":7683.218207262,"data":"  ep02 lr=1.00e-03 train_loss=0.3076 val_loss=0.3139 val_auc=0.9111 val_f1=0.6761 video_auc=0.9425 (72s) *\r\n"}
+,{"stream_name":"stdout","time":7755.441729199,"data":"  ep03 lr=1.00e-03 train_loss=0.2804 val_loss=0.2674 val_auc=0.9402 val_f1=0.8079 video_auc=0.9666 (72s) *\r\n"}
+,{"stream_name":"stdout","time":7827.469000368,"data":"  ep04 lr=1.00e-03 train_loss=0.2788 val_loss=0.3253 val_auc=0.9404 val_f1=0.7123 video_auc=0.9608 (72s) *\r\n"}
+,{"stream_name":"stdout","time":7899.668253271,"data":"  ep05 lr=1.00e-03 train_loss=0.2765 val_loss=0.2429 val_auc=0.9326 val_f1=0.8596 video_auc=0.9499 (72s)\r\n"}
+,{"stream_name":"stdout","time":7971.66571676,"data":"  ep06 lr=1.00e-03 train_loss=0.2726 val_loss=0.3093 val_auc=0.9097 val_f1=0.7486 video_auc=0.9387 (72s)\r\n"}
+,{"stream_name":"stdout","time":8043.945450634,"data":"  ep07 lr=1.00e-03 train_loss=0.2727 val_loss=0.2445 val_auc=0.9465 val_f1=0.8632 video_auc=0.9655 (72s) *\r\n"}
+,{"stream_name":"stdout","time":8116.172151702,"data":"  ep08 lr=1.00e-03 train_loss=0.2725 val_loss=0.2921 val_auc=0.9403 val_f1=0.7395 video_auc=0.9740 (72s)\r\n"}
+,{"stream_name":"stdout","time":8188.343389724,"data":"  ep09 lr=1.00e-03 train_loss=0.2642 val_loss=0.2597 val_auc=0.9470 val_f1=0.8545 video_auc=0.9783 (72s) *\r\n"}
+,{"stream_name":"stdout","time":8260.222929142,"data":"  ep10 lr=1.00e-03 train_loss=0.3348 val_loss=0.2602 val_auc=0.9368 val_f1=0.7697 video_auc=0.9569 (72s)\r\n"}
+,{"stream_name":"stdout","time":8331.904880063,"data":"  ep11 lr=1.00e-03 train_loss=0.2737 val_loss=0.2439 val_auc=0.9454 val_f1=0.8754 video_auc=0.9682 (72s)\r\n"}
+,{"stream_name":"stdout","time":8403.967962929,"data":"  ep12 lr=1.00e-03 train_loss=0.2693 val_loss=0.4352 val_auc=0.9225 val_f1=0.5461 video_auc=0.9457 (72s)\r\n"}
+,{"stream_name":"stdout","time":8475.659744114,"data":"  ep13 lr=1.00e-03 train_loss=0.2526 val_loss=0.2806 val_auc=0.9378 val_f1=0.7056 video_auc=0.9573 (72s)\r\n"}
+,{"stream_name":"stdout","time":8547.296008934,"data":"  ep14 lr=1.00e-03 train_loss=0.2636 val_loss=0.2372 val_auc=0.9466 val_f1=0.8520 video_auc=0.9678 (72s)\r\n"}
+,{"stream_name":"stdout","time":8547.296042386,"data":"  early stop at epoch 14 (best val_auc=0.9470 @ 9)\r\n"}
+,{"stream_name":"stdout","time":8547.426497494,"data":"[17/18] cv_efficientnet_b4_A_f4: run val_actors=['01', '16', '20', '27']\r\n"}
+,{"stream_name":"stdout","time":8547.8842374,"data":"[cv_efficientnet_b4_A_f4] device=cuda amp=True train=7973 val=1271 params=17.6M trainable=17.6M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":8619.766240251,"data":"  ep01 lr=1.00e-03 train_loss=0.5104 val_loss=0.3675 val_auc=0.8844 val_f1=0.6436 video_auc=0.9519 (72s) *\r\n"}
+,{"stream_name":"stdout","time":8691.518160437,"data":"  ep02 lr=1.00e-03 train_loss=0.2972 val_loss=0.3064 val_auc=0.8977 val_f1=0.7196 video_auc=0.9589 (72s) *\r\n"}
+,{"stream_name":"stdout","time":8763.051017915,"data":"  ep03 lr=1.00e-03 train_loss=0.2775 val_loss=0.4325 val_auc=0.8756 val_f1=0.5714 video_auc=0.9247 (71s)\r\n"}
+,{"stream_name":"stdout","time":8834.355013458,"data":"  ep04 lr=1.00e-03 train_loss=0.2696 val_loss=0.3669 val_auc=0.9038 val_f1=0.7061 video_auc=0.9558 (71s) *\r\n"}
+,{"stream_name":"stdout","time":8906.052563552,"data":"  ep05 lr=1.00e-03 train_loss=0.2607 val_loss=0.3384 val_auc=0.9068 val_f1=0.7225 video_auc=0.9809 (72s) *\r\n"}
+,{"stream_name":"stdout","time":8978.077644898,"data":"  ep06 lr=1.00e-03 train_loss=0.2624 val_loss=0.2946 val_auc=0.9105 val_f1=0.7739 video_auc=0.9728 (72s) *\r\n"}
+,{"stream_name":"stdout","time":9049.953184822,"data":"  ep07 lr=1.00e-03 train_loss=0.2629 val_loss=0.3015 val_auc=0.9130 val_f1=0.7775 video_auc=0.9770 (72s) *\r\n"}
+,{"stream_name":"stdout","time":9121.653300748,"data":"  ep08 lr=1.00e-03 train_loss=0.2632 val_loss=0.2814 val_auc=0.9145 val_f1=0.7766 video_auc=0.9707 (72s) *\r\n"}
+,{"stream_name":"stdout","time":9193.391425729,"data":"  ep09 lr=1.00e-03 train_loss=0.3391 val_loss=0.3300 val_auc=0.9169 val_f1=0.7293 video_auc=0.9649 (72s) *\r\n"}
+,{"stream_name":"stdout","time":9265.134108927,"data":"  ep10 lr=1.00e-03 train_loss=0.2678 val_loss=0.3362 val_auc=0.9150 val_f1=0.6946 video_auc=0.9758 (72s)\r\n"}
+,{"stream_name":"stdout","time":9336.557893269,"data":"  ep11 lr=1.00e-03 train_loss=0.2477 val_loss=0.3572 val_auc=0.8940 val_f1=0.6582 video_auc=0.9413 (71s)\r\n"}
+,{"stream_name":"stdout","time":9407.869698933,"data":"  ep12 lr=1.00e-03 train_loss=0.2514 val_loss=0.3590 val_auc=0.9249 val_f1=0.6413 video_auc=0.9658 (71s) *\r\n"}
+,{"stream_name":"stdout","time":9479.044916722,"data":"  ep13 lr=1.00e-03 train_loss=0.2491 val_loss=0.3233 val_auc=0.9027 val_f1=0.7614 video_auc=0.9558 (71s)\r\n"}
+,{"stream_name":"stdout","time":9550.55097405,"data":"  ep14 lr=1.00e-03 train_loss=0.2496 val_loss=0.2955 val_auc=0.9086 val_f1=0.7949 video_auc=0.9592 (71s)\r\n"}
+,{"stream_name":"stdout","time":9622.149744791,"data":"  ep15 lr=1.00e-03 train_loss=0.2410 val_loss=0.4106 val_auc=0.8977 val_f1=0.6438 video_auc=0.9577 (72s)\r\n"}
+,{"stream_name":"stdout","time":9693.46651034,"data":"  ep16 lr=1.00e-03 train_loss=0.2407 val_loss=0.3432 val_auc=0.9055 val_f1=0.7104 video_auc=0.9628 (71s)\r\n"}
+,{"stream_name":"stdout","time":9764.600355372,"data":"  ep17 lr=1.00e-03 train_loss=0.2386 val_loss=0.3184 val_auc=0.9127 val_f1=0.7519 video_auc=0.9655 (71s)\r\n"}
+,{"stream_name":"stdout","time":9764.600386849,"data":"  early stop at epoch 17 (best val_auc=0.9249 @ 12)\r\n"}
+,{"stream_name":"stdout","time":9764.725386563,"data":"[18/18] cv_efficientnet_b4_A_f5: run val_actors=['10', '19', '23', '28']\r\n"}
+,{"stream_name":"stdout","time":9765.13112417,"data":"[cv_efficientnet_b4_A_f5] device=cuda amp=True train=8628 val=1196 params=17.6M trainable=17.6M mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225)\r\n"}
+,{"stream_name":"stdout","time":9842.723888977,"data":"  ep01 lr=1.00e-03 train_loss=0.4889 val_loss=0.3568 val_auc=0.9434 val_f1=0.7844 video_auc=0.9775 (78s) *\r\n"}
+,{"stream_name":"stdout","time":9919.856029805,"data":"  ep02 lr=1.00e-03 train_loss=0.3026 val_loss=0.3357 val_auc=0.9420 val_f1=0.8043 video_auc=0.9633 (77s)\r\n"}
+,{"stream_name":"stdout","time":9996.702892424,"data":"  ep03 lr=1.00e-03 train_loss=0.2751 val_loss=0.3323 val_auc=0.9477 val_f1=0.7981 video_auc=0.9675 (77s) *\r\n"}
+,{"stream_name":"stdout","time":10073.62750707,"data":"  ep04 lr=1.00e-03 train_loss=0.2731 val_loss=0.2904 val_auc=0.9381 val_f1=0.8090 video_auc=0.9589 (77s)\r\n"}
+,{"stream_name":"stdout","time":10150.430226292,"data":"  ep05 lr=1.00e-03 train_loss=0.2650 val_loss=0.2848 val_auc=0.9553 val_f1=0.8140 video_auc=0.9734 (77s) *\r\n"}
+,{"stream_name":"stdout","time":10227.590175571,"data":"  ep06 lr=1.00e-03 train_loss=0.2742 val_loss=0.3090 val_auc=0.9578 val_f1=0.8006 video_auc=0.9721 (77s) *\r\n"}
+,{"stream_name":"stdout","time":10304.590112215,"data":"  ep07 lr=1.00e-03 train_loss=0.2701 val_loss=0.3671 val_auc=0.9525 val_f1=0.7513 video_auc=0.9760 (77s)\r\n"}
+,{"stream_name":"stdout","time":10381.295892994,"data":"  ep08 lr=1.00e-03 train_loss=0.2741 val_loss=0.2881 val_auc=0.9560 val_f1=0.8260 video_auc=0.9780 (77s)\r\n"}
+,{"stream_name":"stdout","time":10457.98526769,"data":"  ep09 lr=1.00e-03 train_loss=0.2739 val_loss=0.3965 val_auc=0.9294 val_f1=0.7759 video_auc=0.9545 (77s)\r\n"}
+,{"stream_name":"stdout","time":10535.028624723,"data":"  ep10 lr=1.00e-03 train_loss=0.2740 val_loss=0.3018 val_auc=0.9632 val_f1=0.8016 video_auc=0.9863 (77s) *\r\n"}
+,{"stream_name":"stdout","time":10612.276444458,"data":"  ep11 lr=1.00e-03 train_loss=0.2617 val_loss=0.3078 val_auc=0.9576 val_f1=0.8131 video_auc=0.9695 (77s)\r\n"}
+,{"stream_name":"stdout","time":10689.288755902,"data":"  ep12 lr=1.00e-03 train_loss=0.2603 val_loss=0.2644 val_auc=0.9661 val_f1=0.8487 video_auc=0.9879 (77s) *\r\n"}
+,{"stream_name":"stdout","time":10766.053011275,"data":"  ep13 lr=1.00e-03 train_loss=0.2596 val_loss=0.3826 val_auc=0.9597 val_f1=0.7696 video_auc=0.9842 (77s)\r\n"}
+,{"stream_name":"stdout","time":10843.087646491,"data":"  ep14 lr=1.00e-03 train_loss=0.2454 val_loss=0.2882 val_auc=0.9574 val_f1=0.8267 video_auc=0.9796 (77s)\r\n"}
+,{"stream_name":"stdout","time":10919.628589353,"data":"  ep15 lr=1.00e-03 train_loss=0.2530 val_loss=0.5308 val_auc=0.9067 val_f1=0.6792 video_auc=0.9584 (77s)\r\n"}
+,{"stream_name":"stdout","time":10995.927043237,"data":"  ep16 lr=1.00e-03 train_loss=0.2430 val_loss=0.3034 val_auc=0.9663 val_f1=0.8067 video_auc=0.9837 (76s) *\r\n"}
+,{"stream_name":"stdout","time":11072.416124223,"data":"  ep17 lr=1.00e-03 train_loss=0.2365 val_loss=0.3124 val_auc=0.9447 val_f1=0.8142 video_auc=0.9569 (76s)\r\n"}
+,{"stream_name":"stdout","time":11148.637481965,"data":"  ep18 lr=1.00e-03 train_loss=0.2365 val_loss=0.2847 val_auc=0.9568 val_f1=0.8314 video_auc=0.9708 (76s)\r\n"}
+,{"stream_name":"stdout","time":11224.690328324,"data":"  ep19 lr=1.00e-03 train_loss=0.2320 val_loss=0.2817 val_auc=0.9507 val_f1=0.8368 video_auc=0.9713 (76s)\r\n"}
+,{"stream_name":"stdout","time":11300.656301687,"data":"  ep20 lr=1.00e-03 train_loss=0.2297 val_loss=0.2538 val_auc=0.9713 val_f1=0.8700 video_auc=0.9814 (76s) *\r\n"}
+,{"stream_name":"stdout","time":11301.360440043,"data":"        candidate  folds_done  fold_val_auc_mean  fold_val_auc_sd  oof_frame_auc  oof_video_auc     lo     hi  oof_uncertain_frac  oof_confident_acc  reached\r\n"}
+,{"stream_name":"stdout","time":11301.360492806,"data":"efficientnet_b4:A           6             0.9556           0.0182         0.9495         0.9757 0.2630 0.5630              0.0995             0.9505     True\r\n"}
+,{"stream_name":"stdout","time":11301.360499715,"data":"       resnet50:B           6             0.9515           0.0200         0.9509         0.9754 0.3266 0.6566              0.0925             0.9505     True\r\n"}
+,{"stream_name":"stdout","time":11301.360504975,"data":"       xception:B           6             0.9456           0.0199         0.9473         0.9716 0.2998 0.6998              0.0697             0.9507     True\r\n"}
+,{"stream_name":"stdout","time":11306.936111406,"data":"        candidate           model recipe  folds_done  fold_val_auc_mean  fold_val_auc_sd  fold_val_f1_mean  fold_val_f1_sd  fold_video_auc_mean  fold_video_auc_sd  oof_n  oof_frame_auc  oof_frame_f1  oof_video_auc  oof_video_f1  calib_a   calib_b        t       lo       hi  oof_uncertain_frac  oof_manipulated_frac  oof_confident_acc  reached\n"}
+,{"stream_name":"stdout","time":11306.936190662,"data":"efficientnet_b4:A efficientnet_b4      A           6           0.955648         0.018164          0.805735        0.084399             0.980065           0.008249   7329       0.949504      0.821643       0.975651      0.865154 1.193195 -0.655086 0.552980 0.262980 0.562980            0.099468              0.175877           0.950455     True\n"}
+,{"stream_name":"stdout","time":11306.936197239,"data":"       resnet50:B        resnet50      B           6           0.951500         0.019990          0.813081        0.041908             0.976455           0.011363   7329       0.950896      0.817950       0.975388      0.889179 1.179262 -0.245910 0.466589 0.326589 0.656589            0.092509              0.166735           0.950534     True\n"}
+,{"stream_name":"stdout","time":11306.936207696,"data":"       xception:B        xception      B           6           0.945604         0.019933          0.811106        0.054043             0.971639           0.014319   7329       0.947282      0.835955       0.971584      0.888889 1.050685 -0.644921 0.529838 0.299838 0.699838            0.069723              0.178333           0.950719     True\n"}
+,{"stream_name":"stdout","time":11307.050620848,"data":"shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory\r\n"}
+,{"stream_name":"stdout","time":11307.050655775,"data":"249M\t/kaggle/working/runs_cv\r\n"}
+,{"stream_name":"stdout","time":11307.050663398,"data":"2.4M\t/kaggle/working/results_cv\r\n"}
+,{"stream_name":"stderr","time":11309.65929467,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11309.659324906,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11309.799261201,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11309.799290331,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11310.529939708,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":11310.637677912,"data":"[NbConvertApp] Writing 70855 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":11313.184867087,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11313.693766125,"data":"[NbConvertApp] Writing 343743 bytes to __results__.html\n"}
+]

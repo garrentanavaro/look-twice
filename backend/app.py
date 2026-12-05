@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from looktwice.data.faces import build_detector, pick_main_face, square_crop
+from looktwice.data.faces import build_detector, square_crop
 from looktwice.thresholds import badge as badge_for
 
 REPO = Path(__file__).resolve().parents[1]
@@ -33,7 +33,7 @@ def _preprocess_cfg() -> dict:
 
 class Predictor:
     def __init__(self, model_path: str | Path, detector, bbox_scale: float = 1.2, crop_size: int = 256,
-                 threads: int | None = None, detector_name: str = "custom"):
+                 threads: int | None = None, detector_name: str = "custom", max_faces: int = 4):
         model_path = Path(model_path)
         info_path = model_path.with_suffix(".json")
         self.info = json.loads(info_path.read_text()) if info_path.exists() else {}
@@ -46,7 +46,7 @@ class Predictor:
         thr = self.info.get("thresholds") or {}
         self.t, self.lo, self.hi = (float(thr.get(k, 0.5)) for k in ("t", "lo", "hi"))
         self.detector, self.detector_name = detector, detector_name
-        self.bbox_scale, self.crop_size = bbox_scale, crop_size
+        self.bbox_scale, self.crop_size, self.max_faces = bbox_scale, crop_size, max(1, int(max_faces))
         self._lock = threading.Lock()
 
     def predict(self, jpeg: bytes) -> dict:
@@ -56,22 +56,35 @@ class Predictor:
             raise ValueError("could not decode image")
         t1 = time.perf_counter()
         with self._lock:
-            face = pick_main_face(self.detector.detect(img))
+            dets = sorted(self.detector.detect(img), key=lambda d: d.area, reverse=True)[:self.max_faces]
         t2 = time.perf_counter()
-        out = {"face_found": face is not None, "prob": None, "badge": "no_face", "box": None,
+        out = {"face_found": len(dets) > 0, "prob": None, "badge": "no_face", "box": None,
+               "n_faces": len(dets), "faces": [],
                "thresholds": {"t": self.t, "lo": self.lo, "hi": self.hi}}
-        if face is not None:
-            crop = square_crop(img, face, self.bbox_scale, self.crop_size)
-            crop = cv2.resize(crop, (self.size, self.size), interpolation=cv2.INTER_AREA)
-            x = cv2.cvtColor(crop, cv2.COLOR_BGR2RGB).astype(np.float32).transpose(2, 0, 1)[None] / 255.0
-            prob = float(self.session.run(["prob"], {"image": x})[0][0])
+        if dets:
+            batch = []
+            for face in dets:
+                crop = square_crop(img, face, self.bbox_scale, self.crop_size)
+                crop = cv2.resize(crop, (self.size, self.size), interpolation=cv2.INTER_AREA)
+                batch.append(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB).astype(np.float32).transpose(2, 0, 1) / 255.0)
+            xs = np.stack(batch, axis=0)
+            probs = self.session.run(["prob"], {"image": xs})[0]
             h, w = img.shape[:2]
-            out.update(prob=prob, badge=str(badge_for([prob], self.lo, self.hi)[0]),
-                       box=[round(float(v) / s, 4) for v, s in ((face.x, w), (face.y, h), (face.w, w), (face.h, h))],
-                       face_score=round(float(face.score), 3))
+            faces_out = []
+            for face, prob in zip(dets, probs):
+                pf = float(prob)
+                faces_out.append({
+                    "prob": pf,
+                    "badge": str(badge_for([pf], self.lo, self.hi)[0]),
+                    "box": [round(float(v) / s, 4) for v, s in ((face.x, w), (face.y, h), (face.w, w), (face.h, h))],
+                    "face_score": round(float(face.score), 3),
+                })
+            worst = max(faces_out, key=lambda f: f["prob"])
+            out.update(prob=worst["prob"], badge=worst["badge"], box=worst["box"],
+                       face_score=worst["face_score"], faces=faces_out)
         t3 = time.perf_counter()
         out["latency_ms"] = {"decode": (t1 - t0) * 1e3, "detect": (t2 - t1) * 1e3,
-                             "infer": (t3 - t2) * 1e3 if face is not None else 0.0, "total": (t3 - t0) * 1e3}
+                             "infer": (t3 - t2) * 1e3 if dets else 0.0, "total": (t3 - t0) * 1e3}
         out["frame_size"] = [int(img.shape[1]), int(img.shape[0])]
         return out
 
@@ -82,10 +95,11 @@ def predictor_from_env() -> Predictor:
     kwargs = {"model_path": os.environ.get("LOOKTWICE_YUNET", str(REPO / "weights/face_detection_yunet_2023mar.onnx")),
               "score_threshold": pc["min_score"]} if name == "yunet" else {}
     threads = int(os.environ["LOOKTWICE_THREADS"]) if os.environ.get("LOOKTWICE_THREADS") else None
+    max_faces = int(os.environ["LOOKTWICE_MAX_FACES"]) if os.environ.get("LOOKTWICE_MAX_FACES") else 4
     model = Path(os.environ.get("LOOKTWICE_MODEL", REPO / "weights/looktwice.onnx"))
     if not model.exists():
         raise SystemExit(f"model not found: {model} (run looktwice.export_onnx first or set LOOKTWICE_MODEL)")
-    return Predictor(model, build_detector(name, **kwargs), pc["bbox_scale"], pc["crop_size"], threads, name)
+    return Predictor(model, build_detector(name, **kwargs), pc["bbox_scale"], pc["crop_size"], threads, name, max_faces)
 
 
 def _pct(values, q):

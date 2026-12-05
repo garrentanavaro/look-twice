@@ -4,7 +4,7 @@
 
   const CFG = {
     intervalMs: 500,
-    window: 10,
+    window: 6,
     minSamples: 3,
     noFaceLimit: 4,
     maxSide: 1280,

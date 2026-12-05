@@ -32,14 +32,16 @@ class ExportWrapper(nn.Module):
 
 
 def export(run_dir: Path, out: Path, opset: int = 17, target_acc: float = 0.95,
-           calibrate: bool = True, val_preds: Path | None = None) -> tuple[Path, dict]:
+           calibrate: bool = True, val_preds: Path | None = None,
+           balanced_calib: bool = False) -> tuple[Path, dict]:
     model, meta = load_checkpoint(run_dir / "best.pt", "cpu")
     thr, ca, cb = None, 1.0, 0.0
     vp = val_preds or (run_dir / "val_preds.csv")
     if vp.exists():
         val = pd.read_csv(vp)
         val_logits = val["logit"].to_numpy() if "logit" in val.columns else probs_to_logits(val.prob)
-        thr = choose_thresholds(val.label, val.prob, target_acc, logits=val_logits, calibrate=calibrate)
+        thr = choose_thresholds(val.label, val.prob, target_acc, logits=val_logits,
+                                calibrate=calibrate, balanced=balanced_calib)
         ca, cb = thr.get("calib_a", 1.0), thr.get("calib_b", 0.0)
     wrapper = ExportWrapper(model, meta["mean"], meta["std"], ca, cb).eval()
     size = int(meta["input_size"])
@@ -73,7 +75,8 @@ def verify(run_dir: Path, onnx_path: Path, n: int = 4, atol: float = 1e-4) -> fl
     info_path = onnx_path.with_suffix(".json")
     cal = (json.loads(info_path.read_text()).get("calibration") or {}) if info_path.exists() else {}
     wrapper = ExportWrapper(model, meta["mean"], meta["std"], cal.get("a", 1.0), cal.get("b", 0.0)).eval()
-    x = torch.rand(n, 3, meta["input_size"], meta["input_size"])
+    g = torch.Generator().manual_seed(0)
+    x = torch.nn.functional.avg_pool2d(torch.rand(n, 3, meta["input_size"], meta["input_size"], generator=g), 3, 1, 1)
     with torch.no_grad():
         ref = wrapper(x).numpy()
     sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
@@ -143,6 +146,8 @@ def main(argv=None):
     p.add_argument("--out", type=Path, default=None, help="only with a single --run (default weights/<run>.onnx)")
     p.add_argument("--opset", type=int, default=17)
     p.add_argument("--no-calibrate", action="store_true")
+    p.add_argument("--balanced-calib", action="store_true")
+    p.add_argument("--target-acc", type=float, default=0.95)
     p.add_argument("--val-preds", type=Path, default=None)
     p.add_argument("--bench", action="store_true")
     p.add_argument("--threads", type=int, default=None)
@@ -155,7 +160,8 @@ def main(argv=None):
     tables = []
     for run in args.run:
         path, info = export(run, args.out or Path("weights") / f"{run.name}.onnx", args.opset,
-                            calibrate=not args.no_calibrate, val_preds=args.val_preds)
+                            target_acc=args.target_acc, calibrate=not args.no_calibrate,
+                            val_preds=args.val_preds, balanced_calib=args.balanced_calib)
         diff = verify(run, path)
         print(f"{run.name}: wrote {path} ({info['onnx_mb']} MB), max |onnx - torch| = {diff:.1e}")
         if args.bench:

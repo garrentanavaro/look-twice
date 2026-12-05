@@ -1,0 +1,133 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "efficientnet_b4",
+    "source_run": "multidata_efficientnet_b4",
+    "input_size": 224,
+    "thresholds": {
+      "t": 0.5902631153733264,
+      "lo": 0.48026311537332633,
+      "hi": 0.5902631153733264
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "yunet"
+  },
+  "demo_clips": [
+    {
+      "set": "A",
+      "clip": "clip01.mp4",
+      "truth": "real",
+      "n_faces_frames": 6,
+      "avg_prob": 0.2106469621260961,
+      "badge": "authentic",
+      "correct": true
+    },
+    {
+      "set": "A",
+      "clip": "clip02.mp4",
+      "truth": "fake",
+      "n_faces_frames": 6,
+      "avg_prob": 0.9350592096646627,
+      "badge": "manipulated",
+      "correct": true
+    },
+    {
+      "set": "A",
+      "clip": "clip03.mp4",
+      "truth": "fake",
+      "n_faces_frames": 6,
+      "avg_prob": 0.9755614896615347,
+      "badge": "manipulated",
+      "correct": true
+    },
+    {
+      "set": "A",
+      "clip": "clip04.mp4",
+      "truth": "real",
+      "n_faces_frames": 6,
+      "avg_prob": 0.16413190960884094,
+      "badge": "authentic",
+      "correct": true
+    },
+    {
+      "set": "A",
+      "clip": "clip05.mp4",
+      "truth": "fake",
+      "n_faces_frames": 6,
+      "avg_prob": 0.9532071550687155,
+      "badge": "manipulated",
+      "correct": true
+    },
+    {
+      "set": "B",
+      "clip": "clip01.mp4",
+      "truth": "fake",
+      "n_faces_frames": 6,
+      "avg_prob": 0.9712343613306681,
+      "badge": "manipulated",
+      "correct": true
+    },
+    {
+      "set": "B",
+      "clip": "clip02.mp4",
+      "truth": "real",
+      "n_faces_frames": 6,
+      "avg_prob": 0.11532396078109741,
+      "badge": "authentic",
+      "correct": true
+    },
+    {
+      "set": "B",
+      "clip": "clip03.mp4",
+      "truth": "real",
+      "n_faces_frames": 6,
+      "avg_prob": 0.029914552966753643,
+      "badge": "authentic",
+      "correct": true
+    },
+    {
+      "set": "B",
+      "clip": "clip04.mp4",
+      "truth": "fake",
+      "n_faces_frames": 6,
+      "avg_prob": 0.9708440601825714,
+      "badge": "manipulated",
+      "correct": true
+    },
+    {
+      "set": "B",
+      "clip": "clip05.mp4",
+      "truth": "real",
+      "n_faces_frames": 6,
+      "avg_prob": 0.1253318985303243,
+      "badge": "authentic",
+      "correct": true
+    }
+  ],
+  "stats": {
+    "n": 60,
+    "no_face_rate": 0.0,
+    "decode": {
+      "mean": 7.911203334030385,
+      "p50": 7.426899916026741,
+      "p95": 10.74934499338269
+    },
+    "detect": {
+      "mean": 6.923423334956169,
+      "p50": 6.216400011908263,
+      "p95": 8.971404947806148
+    },
+    "infer": {
+      "mean": 15.464818334051719,
+      "p50": 13.55874998262152,
+      "p95": 24.955754965776578
+    },
+    "total": {
+      "mean": 30.299445003038272,
+      "p50": 29.08314997330308,
+      "p95": 40.96655992907472
+    }
+  }
+}

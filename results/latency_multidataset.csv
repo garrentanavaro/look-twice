@@ -1,0 +1,4 @@
+engine,device,mean_ms,p50_ms,p95_ms,run,model,input_size,threads,batch,under_200ms
+pytorch,"cpu (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel)",52.796486001461744,52.25355003494769,63.69912998052311,multidata_efficientnet_b4,efficientnet_b4,224,14,1,True
+pytorch,NVIDIA GeForce RTX 4060 Laptop GPU,14.712126003578305,13.374249974731356,20.428400055970993,multidata_efficientnet_b4,efficientnet_b4,224,14,1,True
+onnxruntime,"cpu (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel)",11.896168000530452,11.902250000275671,12.90976504678838,multidata_efficientnet_b4,efficientnet_b4,224,14,1,True

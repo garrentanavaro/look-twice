@@ -1,0 +1,16 @@
+recipe: multidata
+model: {name: efficientnet_b4, pretrained: true, drop_rate: 0.2, freeze_backbone: false}
+optim: {name: adamw, lr: 3.0e-4, weight_decay: 1.0e-2, batch_size: 32}
+sched: {name: cosine, t_max: null}
+aug:
+  enabled: true
+  jpeg_quality: [30, 90]
+  jpeg_p: 0.6
+  blur_limit: [3, 7]
+  blur_p: 0.25
+  brightness: 0.2
+  contrast: 0.2
+  bc_p: 0.5
+  downscale_p: 0.25
+  downscale_range: [0.4, 0.8]
+train: {epochs: 12, early_stop_patience: 4, grad_clip: 1.0}

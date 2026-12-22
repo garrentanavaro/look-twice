@@ -22,6 +22,10 @@ def build_transforms(train: bool, size: int, mean, std, aug: dict | None = None)
             A.RandomBrightnessContrast(brightness_limit=aug.get("brightness", 0.2),
                                        contrast_limit=aug.get("contrast", 0.2), p=aug.get("bc_p", 0.5)),
         ]
+        ds_p = float(aug.get("downscale_p", 0.0))
+        if ds_p > 0.0:
+            ds_lo, ds_hi = aug.get("downscale_range", [0.4, 0.8])
+            ops.append(A.Downscale(scale_range=(float(ds_lo), float(ds_hi)), p=ds_p))
     ops += [A.Normalize(mean=mean, std=std), ToTensorV2()]
     return A.Compose(ops)
 

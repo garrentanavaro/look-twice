@@ -78,12 +78,14 @@ See `notebooks/03_evaluate_kaggle.ipynb`.
 
 ```bash
 python -m looktwice.evaluate --run runs/<run_name> --index <path/to/crops_index.csv> \
-    --calibrate --val-preds <oof_or_val_preds.csv> --robustness --errors --gradcam 6
+    --calibrate --balanced-calib --target-acc 0.92 --val-preds <oof_or_val_preds.csv> --robustness --errors --gradcam 6
 python -m looktwice.export_onnx --run runs/<run_name> --val-preds <oof_or_val_preds.csv> \
-    --out weights/looktwice.onnx --bench
+    --balanced-calib --target-acc 0.92 --out weights/looktwice.onnx --bench
 ```
 
-The calibrated final model (`cv_efficientnet_b4_A_f0`, exported to `weights/looktwice.onnx`, `66.83 MB` via Git LFS) achieves `test frame_auc = 0.9656`, `video_auc = 0.9780`, `99.2%` frame precision (`100%` video precision, `0` false positives), `26.7%` manipulated / `2.7%` uncertain badges, and `22.3 ms` mean / `23.3 ms` p95 ONNX CPU inference latency (`35.1 ms` mean / `55.4 ms` p95 end-to-end server latency with YuNet multi-face detection in `results/app_verification/backend_smoke_stats.json`).
+- **Controlled DFD Benchmark (`cv_efficientnet_b4_A_f0`, `results/eval_final_cv/`):** `test frame_auc = 0.9656`, `video_auc = 0.9780`, `99.2%` frame precision (`100%` video precision, `0` false positives), `26.7%` manipulated / `2.7%` uncertain badges.
+- **Cross-Dataset Generalization & Multi-Dataset Upgrade (`multidata_efficientnet_b4`, `configs/train/recipe_multidata.yaml`, `results/multidataset/`):** Evaluating the 2019 DFD-only model zero-shot on newer benchmarks exposed a steep generalization gap (`frame_auc` / fake recall: `0.8027` / `24.4%` on Celeb-DF v2, `0.6983` / `11.5%` on WildDeepfake, `0.6479` / `5.9%` on FakeAVCeleb). Training `efficientnet_b4` on a leak-free, 50/50-balanced multi-dataset mix (`28,186` train crops across DFD + video-disjoint Celeb-DF v2 + WildDeepfake + FakeAVCeleb, keeping DFD test actors `02, 04, 07, 09` strictly held out) with downscale/compression augmentation and class-balanced Platt calibration (`[0.48, 0.59)` band @ `target_acc=0.92`) raised combined cross-dataset frame AUC from `0.8243 → 0.9618` (`+0.1375`), fake recall from `32.7% → 88.5%` (`91.7%` precision), video AUC from `0.8726 → 0.9802` (WildDeepfake `0.9967`, Celeb-DF v2 `0.9881`, DFD `0.9626` with `0.8835` video F1), and boosted DFD `0.25x` downscale robustness from `0.5850 → 0.8707` AUC.
+- **Deployed ONNX (`weights/looktwice.onnx`, `66.83 MB` via Git LFS):** `max |onnx - torch| = 3.0e-07`, `11.9 ms` mean / `12.9 ms` p95 ONNX CPU inference (`results/latency_multidataset.csv`), and `30.3 ms` mean / `41.0 ms` p95 end-to-end 1080p server latency with YuNet multi-face detection (`10/10` correct on held-out `/demo/` clips in `results/app_verification/backend_multidata_smoke.json`).
 
 ## Running the app
 

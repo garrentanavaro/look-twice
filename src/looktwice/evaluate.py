@@ -104,7 +104,8 @@ def evaluate_run(run_dir: Path, index: str, split: str, out_root: Path, device, 
     val_path = args.val_preds or (run_dir / "val_preds.csv")
     val = pd.read_csv(val_path)
     val_logits = val["logit"].to_numpy() if "logit" in val.columns else probs_to_logits(val.prob)
-    thr = choose_thresholds(val.label, val.prob, args.target_acc, logits=val_logits, calibrate=args.calibrate)
+    thr = choose_thresholds(val.label, val.prob, args.target_acc, logits=val_logits,
+                            calibrate=args.calibrate, balanced=getattr(args, "balanced_calib", False))
     (out / "thresholds.json").write_text(json.dumps(thr, indent=2))
     t, ca, cb = thr["t"], thr.get("calib_a", 1.0), thr.get("calib_b", 0.0)
 
@@ -176,6 +177,7 @@ def main(argv=None):
     p.add_argument("--gradcam", type=int, default=0, metavar="N", help="N examples per TP/TN/FP/FN")
     p.add_argument("--target-acc", type=float, default=0.95, help="accuracy required outside the Uncertain band")
     p.add_argument("--calibrate", action="store_true", help="fit Platt scaling on validation predictions")
+    p.add_argument("--balanced-calib", action="store_true", help="class-balance Platt scaling NLL")
     p.add_argument("--val-preds", type=Path, default=None, help="override val_preds.csv (e.g. OOF predictions)")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--num-workers", type=int, default=4)

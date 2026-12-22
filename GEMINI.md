@@ -16,7 +16,7 @@ Run everything from the repo root using Python >= 3.10 (`.venv` uses Python 3.12
 uv venv --python 3.12 .venv
 .venv\Scripts\python -m pip install -r requirements.txt -r backend/requirements.txt   # torch CPU wheel is enough locally
 .venv\Scripts\python -m pip install -e .
-.venv\Scripts\python -m pytest -q                           # 48 tests, ~36 s on CPU, no dataset/GPU needed
+.venv\Scripts\python -m pytest -q                           # 50 tests, ~31 s, no dataset/GPU needed
 .venv\Scripts\python -m pytest tests/test_training.py::test_metrics -q   # single test
 ```
 
@@ -30,8 +30,8 @@ python -m looktwice.train --config configs/train/base.yaml --config configs/trai
 python -m looktwice.run_experiments --stage stage1|stage2|stage3 --set data.index=<crops_index.csv> [--only <substr>] [--dry-run]
 python -m looktwice.run_experiments --collect                 # -> results/runs_summary.csv
 python -m looktwice.cv --index <crops_index.csv> --out runs/cv --results results/cv [--folds 6 --seed 105]
-python -m looktwice.evaluate --run runs/<name> [--run ...] --index <crops_index.csv> [--calibrate --val-preds FILE --robustness --errors --gradcam 6]
-python -m looktwice.export_onnx --run runs/<name> [--val-preds FILE] --out weights/looktwice.onnx --bench
+python -m looktwice.evaluate --run runs/<name> [--run ...] --index <crops_index.csv> [--calibrate --balanced-calib --target-acc 0.92 --val-preds FILE --robustness --errors --gradcam 6]
+python -m looktwice.export_onnx --run runs/<name> [--val-preds FILE --balanced-calib --target-acc 0.92] --out weights/looktwice.onnx --bench
 uvicorn backend.app:create_app --factory --port 8000          # needs weights/looktwice.onnx + .json
 ```
 
@@ -46,7 +46,7 @@ The stages communicate through files, and each file format is a contract the nex
 3. **Evaluation** (`evaluate.py`, `thresholds.py`, `gradcam.py`, `plotting.py`, `cv.py`). Thresholds come only from validation / 24-actor OOF predictions (`val_preds.csv` or `--val-preds`): optional Platt scaling (`calib_a * logit + calib_b`), `t` = best-F1 threshold, and asymmetric per-side Uncertain band `[lo, hi)` (`0.05 <= lo <= t <= hi <= 0.95`) where each confident side reaches `--target-acc` (preventing `hi=1.0` clipping). The 4-actor test split is used only here. Metrics are reported per frame and per video (mean of frame probabilities).
 4. **Export** (`export_onnx.py`). ONNX contract: input `image` float32 `[N,3,S,S]` RGB in [0,1], normalization and Platt calibration (`calib_a`, `calib_b`) baked into the graph; output `prob` `[N]` = P(fake). A sidecar `<name>.json` holds input size, calibration, thresholds, and source run. `weights/*.onnx` is tracked via Git LFS (`.gitattributes`).
 5. **Serving** (`backend/app.py`). `Predictor` decodes the JPEG, runs YuNet, crops up to `max_faces` (default 4, `LOOKTWICE_MAX_FACES`) largest faces with `bbox_scale`/`save_size` from `configs/preprocess.yaml`, resizes with INTER_AREA, runs a single batched ONNX inference, and returns the highest-risk face (`prob`, `badge`, `box`) plus `n_faces` and `faces[]`. Frames are never written to disk. `/stats` reports end-to-end server latency.
-6. **Extension** (`extension/`). `content.js` captures playing, visible videos at 2 FPS (canvas → JPEG data URL), sends them via `background.js` (the service worker can reach `http://localhost` thanks to `host_permissions`), and decides the badge from the mean of the last 10 frames with a face, using `lo`/`hi` returned by the backend. Cross-origin/DRM videos taint the canvas and show "Can't analyze".
+6. **Extension** (`extension/`). `content.js` captures playing, visible videos at 2 FPS (canvas → JPEG data URL), sends them via `background.js` (the service worker can reach `http://localhost` thanks to `host_permissions`), and decides the badge from the mean of the last 6 frames with a face, using `lo`/`hi` returned by the backend. Cross-origin/DRM videos taint the canvas and show "Can't analyze".
 
 ## Gotchas
 
@@ -61,22 +61,29 @@ The stages communicate through files, and each file format is a contract the nex
 
 ## Current state (2026-12-05)
 
-- All **48 unit tests** pass locally on CPU (`.\.venv\Scripts\python.exe -m pytest -q`, Python `3.12.10`), including fixed `test_expand_stages`, Platt calibration/band tests, 24-actor CV leakage tests, and multi-face backend tests.
+- All **50 unit tests** pass locally (`.\.venv\Scripts\python.exe -m pytest -q`, Python `3.12.10`, `torch 2.14.1+cu126`), including fixed `test_expand_stages`, Platt/balanced-Platt calibration & downscale augmentation tests, 24-actor CV leakage tests, and multi-face backend tests.
 - Real DFD preprocessing finished on Kaggle (`looktwice-01-preprocess`): 3,431 videos, 28 actors. Chosen split: `strict`, seed 185 (val actors 03, 06, 11, 14; test actors 02, 04, 07, 09; fake videos train 1,148 / val 143 / test 137, 1,640 dropped). `frames_fake` = 4, `frames_real` = 18; `12,239` crops (`5` failures): train `4,604` real / `4,590` fake (`9,194`), val `1,026` / `572` (`1,598`), test `899` / `548` (`1,447`). Dataset `garrentanavaro/looktwice-faces` is extracted locally under `data/`.
 - Training Stages 1–3 (16/16 runs) completed on Kaggle `Tesla T4` (`marcoodenleo/looktwice-02-stage1`, `-stage2`, `-stage3`); Stage 4 initial evaluation merged in PR #2 (`results/stage4/`). Stage 4 revealed that 4-actor validation ranking diverged from test (`EfficientNet-B4 A` `0.9639` > `ResNet-50 B` `0.9595` > `Xception B` `0.9490`) and `s1_xception_B`'s symmetric band `[0.34, 1.00)` prevented `"Likely deepfake"` from triggering.
 - **24-Actor 6-Fold CV (`marcoodenleo/looktwice-04-cv`, `18` runs, `7,329` OOF crops, zero test leakage, `results/cv/cv_summary.csv`):**
   - **`efficientnet_b4:A` (Winner):** 6-fold `val_auc = 0.9556 ± 0.0182`, `video_auc = 0.9801 ± 0.0082`, OOF `video_auc = 0.9757`, Platt-calibrated band `[0.26, 0.56)` (`a=1.1932, b=-0.6551`, `t=0.5530`, OOF uncertain `9.9%`, confident acc `95.05%`, `reached=True`).
   - `resnet50:B`: `val_auc = 0.9515 ± 0.0200`, `video_auc = 0.9765 ± 0.0114`, OOF band `[0.33, 0.66)`.
   - `xception:B`: `val_auc = 0.9456 ± 0.0199`, `video_auc = 0.9716 ± 0.0143`, OOF band `[0.30, 0.70)`.
-- **Calibrated Export & Final Test Evaluation (`cv_efficientnet_b4_A_f0`, `weights/looktwice.onnx` + `.json`, `results/eval_final_cv/`):**
-  - Test `frame_auc = 0.9656`, `frame_precision = 0.9923` (`3` FPs / `899` real frames), `frame_f1 = 0.8252`, `video_auc = 0.9780`, `video_precision = 1.0000` (`0` FPs / `50` real videos), `video_f1 = 0.8439`.
-  - Test badges: `70.6%` authentic, **`26.7%` manipulated (`"Likely deepfake"` fixed!)**, `2.7%` uncertain, `90.3%` confident acc.
-  - Local CPU latency (`results/latency_calibrated.csv`, Intel i7-13650HX): ONNX `mean 22.3 ms` / `p95 23.3 ms` (`66.83 MB`, `max |onnx - torch| = 1.5e-07`).
-  - Live backend + YuNet multi-face smoke test (`results/app_verification/backend_smoke_stats.json`): `5/5` real → `authentic`, `5/5` fake → `manipulated`, 2-face real+fake composite → `n_faces=2, manipulated (p=0.991)`, end-to-end total `mean 35.1 ms` / `p95 55.4 ms`.
+- **DFD-Only Calibrated Benchmark (`cv_efficientnet_b4_A_f0`, `results/eval_final_cv/`):**
+  - Test `frame_auc = 0.9656`, `frame_precision = 0.9923` (`3` FPs / `899` real frames), `frame_f1 = 0.8252`, `video_auc = 0.9780`, `video_precision = 1.0000` (`0` FPs / `50` real videos), `video_f1 = 0.8439`, badges `70.6%` authentic / `26.7%` manipulated / `2.7%` uncertain.
+- **Multi-Dataset Generalization & Sensitivity Upgrade (`marco/multidataset-upgrade`, `multidata_efficientnet_b4`, RTX 4060 Laptop GPU, `configs/train/recipe_multidata.yaml`, `results/multidataset/`):**
+  - Motivation: live YouTube testing showed the 2019 DFD-only model missed unseen generators; zero-shot evaluation (`results/multidataset/before_dfd_only_cross_dataset.csv`) confirmed fake recall dropped to `24.4%` on Celeb-DF v2, `11.5%` on WildDeepfake, and `5.9%` on FakeAVCeleb (`32.7%` overall across `4,641` test frames).
+  - Leak-free, 50/50-balanced multi-generator index (`28,186` train / `3,944` val / `4,641` test across DFD + video-disjoint Celeb-DF v2 + WildDeepfake + FakeAVCeleb `faces_aligned`; DFD test actors `02, 04, 07, 09` strictly held out), trained with YouTube-like `downscale_p=0.25` + `jpeg_quality=[30,90]` augmentation (best epoch `5`, early stop `9`, `val_auc = 0.9632`, `val_video_auc = 0.9774`).
+  - **Before vs. After (`results/multidataset/before_vs_after.csv`, balanced Platt `a=0.972, b=-0.352`, band `[0.48, 0.59)` @ `target_acc=0.92`):**
+    - `WildDeepfake`: frame AUC `0.6983 → 0.9569 (+0.2586)`, fake recall `11.5% → 88.2%`, video AUC `0.7813 → 0.9967`.
+    - `Celeb-DF v2`: frame AUC `0.8027 → 0.9771 (+0.1744)`, fake recall `24.4% → 94.8%`, video AUC `0.8231 → 0.9881`.
+    - `FakeAVCeleb`: frame AUC `0.6479 → 0.8356 (+0.1877)`, fake recall `5.9% → 61.8%`.
+    - `DFD` (held-out 4 actors): frame AUC `0.9400`, frame recall `71.0% → 79.0%`, video AUC `0.9626`, video F1 `0.8439 → 0.8835` (`98.2%` video precision); extreme `0.25x` downscale robustness jumped `0.5850 → 0.8707` AUC (`results/multidataset/dfd_robustness/`).
+    - `ALL` (`4,641` frames): frame AUC `0.8243 → 0.9618 (+0.1375)`, fake recall `32.7% → 88.5%`, precision `91.7%`, video AUC `0.8726 → 0.9802`.
+  - **Deployed ONNX (`weights/looktwice.onnx` + `.json`, `66.83 MB`, `max |onnx - torch| = 3.0e-07`):** local CPU latency (`results/latency_multidataset.csv`) `mean 11.9 ms` / `p95 12.9 ms`; live YuNet + ONNX backend smoke test on all 10 downloaded held-out `/demo/` clips (`demo/clips/A` & `B`, `data/demo_answer_key.csv`, `results/app_verification/backend_multidata_smoke.json`) scored **`10/10` correct** (`5/5` real `p=0.030–0.211` → `authentic`, `5/5` fake `p=0.935–0.976` → `manipulated`), end-to-end 1080p server latency `mean 30.3 ms` / `p95 41.0 ms`.
 - Next steps:
-  - Marco: commit & push `marco/cv-calibration` → PR to `main` (includes updated `weights/looktwice.onnx` via LFS).
-  - Garren: live Chrome extension verification on `/demo/` + YouTube with the new calibrated multi-face backend and save Chrome screenshots/logs.
-  - Jason: Stage 6 user study (`demo/clips/A` & `B` from test actors `02, 04, 07, 09` only) + SUS survey.
+  - Marco: test reloaded Chrome extension on `/demo/` + YouTube, commit & push `marco/multidataset-upgrade` → PR to `main`.
+  - Garren: live Chrome extension verification on `/demo/` + YouTube and save Chrome screenshots/logs.
+  - Jason: Stage 6 user study (`demo/clips/A` & `B` already populated from test actors `02, 04, 07, 09`; answer key in `data/demo_answer_key.csv`) + SUS survey.
   - All three: complete `AI_USAGE_LOG.md` and write the final 10-chapter technical report.
 
 ## Repository conventions

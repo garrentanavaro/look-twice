@@ -1,0 +1,2 @@
+run,model,params_M,threshold,uncertain_band,frame_acc,frame_precision,frame_recall,frame_f1,frame_auc,video_acc,video_precision,video_recall,video_f1,video_auc,uncertain_frac,confident_acc,val_auc,sec_per_epoch
+multidata_efficientnet_b4,efficientnet_b4,17.55,0.5903,"[0.48, 0.59)",0.8735314443676572,0.8642714570858283,0.7901459854014599,0.8255481410867492,0.9400205418835202,0.8449197860962567,0.9821428571428571,0.8029197080291971,0.8835341365461847,0.9626277372262774,0.0207,0.8779110797459422,0.9631521003764532,292.2867045402527

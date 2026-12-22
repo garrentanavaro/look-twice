@@ -56,6 +56,25 @@ def test_platt_calibration_and_reachable_band():
     assert thr["reached"] and (p_cal >= thr["hi"]).any() and (p_cal < thr["lo"]).any()
 
 
+def test_balanced_platt_avoids_prior_bias():
+    rng = np.random.default_rng(11)
+    y = np.r_[np.zeros(800), np.ones(200)].astype(int)
+    logits = np.r_[rng.normal(-2.0, 1.0, 800), rng.normal(2.0, 1.0, 200)]
+    unbal = fit_platt(y, logits, balanced=False)
+    bal = fit_platt(y, logits, balanced=True)
+    assert unbal["b"] < -0.8
+    assert abs(bal["b"]) < 0.35
+
+
+def test_downscale_augmentation_runs():
+    from looktwice.data.dataset import build_transforms
+    tf = build_transforms(True, 64, [0.5, 0.5, 0.5], [0.5, 0.5, 0.5],
+                          {"enabled": True, "downscale_p": 1.0, "downscale_range": [0.4, 0.8]})
+    img = np.full((96, 96, 3), 128, dtype=np.uint8)
+    out = tf(image=img)["image"]
+    assert tuple(out.shape) == (3, 64, 64)
+
+
 @pytest.mark.parametrize("name,frozen", [("resnet18", False), ("resnet18", True),
                                          ("xception", False), ("efficientnet_b4", False)])
 def test_gradcam_shapes(name, frozen):

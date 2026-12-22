@@ -17,15 +17,20 @@ def apply_platt(logits, a: float = 1.0, b: float = 0.0) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-z))
 
 
-def fit_platt(y_true, logits) -> dict:
+def fit_platt(y_true, logits, balanced: bool = False) -> dict:
     y = np.asarray(y_true, dtype=float)
     z = np.asarray(logits, dtype=float)
     if len(y) == 0 or len(np.unique(y)) < 2:
         return {"a": 1.0, "b": 0.0, "nll_before": float("nan"), "nll_after": float("nan")}
+    if balanced:
+        pos = float(y.mean())
+        w = np.where(y > 0.5, 0.5 / pos, 0.5 / (1.0 - pos))
+    else:
+        w = np.ones_like(y)
 
     def nll(params):
         p = np.clip(apply_platt(z, params[0], params[1]), 1e-7, 1.0 - 1e-7)
-        return float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
+        return float(-np.mean(w * (y * np.log(p) + (1.0 - y) * np.log(1.0 - p))))
 
     nll_before = nll((1.0, 0.0))
     res = minimize(nll, [1.0, 0.0], bounds=[(0.1, 10.0), (-5.0, 5.0)], method="L-BFGS-B")
@@ -88,12 +93,12 @@ def select_band(y_true, prob, t: float, target_acc: float = 0.95, max_width: flo
 
 
 def choose_thresholds(y_true, prob, target_acc: float = 0.95, max_width: float = 0.4,
-                      logits=None, calibrate: bool = False) -> dict:
+                      logits=None, calibrate: bool = False, balanced: bool = False) -> dict:
     cal = {"a": 1.0, "b": 0.0, "nll_before": float("nan"), "nll_after": float("nan")}
     p = np.asarray(prob, dtype=float)
     if calibrate:
         z = probs_to_logits(p) if logits is None else np.asarray(logits, dtype=float)
-        cal = fit_platt(y_true, z)
+        cal = fit_platt(y_true, z, balanced=balanced)
         p = apply_platt(z, cal["a"], cal["b"])
     res = select_band(y_true, p, best_f1_threshold(y_true, p), target_acc, max_width)
     res["calib_a"] = cal["a"]

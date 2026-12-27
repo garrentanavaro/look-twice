@@ -11,7 +11,9 @@ venv/
 *.mp4
 *.avi
 *.webm
-demo/clips/
+!demo/clips/
+!demo/clips/*/
+!demo/clips/**/*.mp4
 weights/*
 !weights/.gitkeep
 *.pt
